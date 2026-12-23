@@ -58,6 +58,7 @@ PUBLIC = [
     "lake-manifest.json",
     "lakefile.toml",
     "lean-toolchain",
+    "paper/InfiniteSemilattices2026.pdf",
     "paper/InfiniteSemilattices2026.tex",
     "paper/README.md",
     "scripts/AxiomAudit.lean",
@@ -197,6 +198,18 @@ def check_files(files, info):
         problems.append("paper/InfiniteSemilattices2026.tex is not the file recorded in "
                         "release_info.json (paper_sha256): it must be the arXiv source, "
                         "byte for byte")
+    paper_pdf = ROOT / "paper" / "InfiniteSemilattices2026.pdf"
+    if paper_pdf.is_file() and sha256(paper_pdf) != info.get("paper_pdf_sha256"):
+        problems.append("paper/InfiniteSemilattices2026.pdf is not the file recorded in "
+                        "release_info.json (paper_pdf_sha256): it must be the PDF that arXiv "
+                        "serves for this version of the paper")
+    notice = ROOT / "paper" / "README.md"
+    if notice.is_file():
+        text = notice.read_text(encoding="utf-8")
+        for key in ("paper_sha256", "paper_pdf_sha256"):
+            if not info.get(key) or info[key] not in text:
+                problems.append("paper/README.md does not give the checksum recorded in "
+                                "release_info.json (%s)" % key)
     for rel in files:
         p = ROOT / rel
         if not p.is_file():
@@ -284,6 +297,7 @@ def main(argv):
     print("  %d declarations audited; %d modules" % (audited, len(imported_modules())))
     print("  SHA-256 of the zip:   " + sha256(out))
     print("  SHA-256 of the paper: " + sha256(ROOT / "paper" / "InfiniteSemilattices2026.tex"))
+    print("  SHA-256 of its PDF:   " + sha256(ROOT / "paper" / "InfiniteSemilattices2026.pdf"))
     return 1 if failed else 0
 
 

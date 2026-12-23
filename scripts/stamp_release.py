@@ -69,7 +69,7 @@ def author_names(info):
 def release_block(info):
     date = info["date_released"] or "release date not set"
     lines = ["**Version %s** (%s). It formalizes the text posted as" % (info["version"], date),
-             "[%s](https://arxiv.org/abs/%s%s); a copy of its source is in `paper/`."
+             "[%s](https://arxiv.org/abs/%s%s); the paper and its source are in `paper/`."
              % (arxiv(info), info["paper_arxiv"], info["paper_arxiv_version"])]
     if info["doi"]:
         lines.append("DOI of this version: [%s](https://doi.org/%s)." % (info["doi"], info["doi"]))
@@ -115,9 +115,10 @@ def licence_block(info):
     if info["copyright_holder"]:
         first = "Copyright (c) %s %s. " % (info["copyright_year"], info["copyright_holder"])
     return (first + "The Lean sources, the scripts and the documents are licensed under the\n"
-            "Apache License 2.0 (see `LICENSE`). The file in `paper/` is the source of the paper, "
-            "%s:\nit belongs to its authors, who distribute it under %s, and it is not covered "
-            "by the\nApache licence (see `paper/README.md`)." % (arxiv(info), info["paper_licence"]))
+            "Apache License 2.0 (see `LICENSE`). The files in `paper/` are the paper, %s, and "
+            "its\nsource: they belong to its authors, who distribute them under %s, and they are "
+            "not\ncovered by the Apache licence (see `paper/README.md`)."
+            % (arxiv(info), info["paper_licence"]))
 
 
 def stamp_readme(text, info):

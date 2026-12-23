@@ -4,12 +4,13 @@ IASLean is a machine-checked formalization, in Lean 4 with Mathlib, of Sections 
 of *Infinite Atomized Semilattices* (F. Martin-Maroto, A. Ricciardo, D. Méndez,
 G. G. de Polavieja). The reference text is the one included as
 `paper/InfiniteSemilattices2026.tex`: every number and every `\label` quoted in the sources
-and in the documents is that file's. It is the successor of FASLean, the formalization of
-the finite case (*Finite Atomized Semilattices*, arXiv:2102.08050).
+and in the documents is that file's. The paper to read is next to it,
+`paper/InfiniteSemilattices2026.pdf`. IASLean is the successor of FASLean, the formalization
+of the finite case (*Finite Atomized Semilattices*, arXiv:2102.08050).
 
 <!-- release-info:begin -->
 **Version 3.0.0** (2026-12-23). It formalizes the text posted as
-[arXiv:2311.01389v3](https://arxiv.org/abs/2311.01389v3); a copy of its source is in `paper/`.
+[arXiv:2311.01389v3](https://arxiv.org/abs/2311.01389v3); the paper and its source are in `paper/`.
 DOI of this version: [10.5281/zenodo.25534449](https://doi.org/10.5281/zenodo.25534449).
 Repository: <https://github.com/antonioricciardo/IASLean>.
 <!-- release-info:end -->
@@ -18,7 +19,8 @@ Repository: <https://github.com/antonioricciardo/IASLean>.
 > [`IASLean-statements.pdf`](IASLean-statements.pdf) is the document to open first. For each
 > of the 87 numbered items of §2–§4 it gives the statement of the text, the Lean statement,
 > a reading of the Lean statement in words, and a note on how the two correspond. It can be
-> checked against the paper without reading a proof.
+> checked against the paper, [`paper/InfiniteSemilattices2026.pdf`](paper/InfiniteSemilattices2026.pdf),
+> without reading a proof.
 
 **Status.** Each of the 87 numbered items of §2–§4 is stated in the library under its
 number, in the form the text gives it, and proved:
@@ -52,7 +54,8 @@ library and the text differ.
 ```
 InfiniteAtomizedSemilattices/       the library, one module per IAS*.lean file
 InfiniteAtomizedSemilattices.lean   root module, importing every module of the library
-paper/                              the reference text (see paper/README.md)
+paper/                              the paper (PDF) and its LaTeX source, the reference
+                                    text (see paper/README.md)
 IASLean-statements.pdf              the statements compared with the text, in one file
 statementsMap.md                    which file holds each numbered item of the text
 docs/statements/                    the same comparison, one document per part (see below)
@@ -190,7 +193,7 @@ with Claude (Anthropic) as Lean/Mathlib engineering assistant.
 
 <!-- licence:begin -->
 Copyright (c) 2026 Algebraic AI. The Lean sources, the scripts and the documents are licensed under the
-Apache License 2.0 (see `LICENSE`). The file in `paper/` is the source of the paper, arXiv:2311.01389v3:
-it belongs to its authors, who distribute it under CC BY-NC-SA 4.0, and it is not covered by the
-Apache licence (see `paper/README.md`).
+Apache License 2.0 (see `LICENSE`). The files in `paper/` are the paper, arXiv:2311.01389v3, and its
+source: they belong to its authors, who distribute them under CC BY-NC-SA 4.0, and they are not
+covered by the Apache licence (see `paper/README.md`).
 <!-- licence:end -->

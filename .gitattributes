@@ -1,3 +1,6 @@
 # The same bytes on every system: the documents are compared with the sources byte for byte.
 * text=auto eol=lf
 *.pdf binary
+# Kept exactly as they are: Windows command files (CRLF line ends) and the logs of the regression.
+*.cmd -text
+*.log -text
