@@ -1,0 +1,6 @@
+# Lake build products and the compiled Mathlib
+/.lake/
+# Python
+__pycache__/
+# archives built by scripts/make_release.py
+/*.zip

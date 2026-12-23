@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below."
+type: software
+title: "IASLean: a Lean 4 formalization of \"Infinite Atomized Semilattices\""
+version: "3.0.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25534449"
+license: Apache-2.0
+repository-code: "https://github.com/antonioricciardo/IASLean"
+authors:
+  - family-names: "Ricciardo"
+    given-names: "Antonio"
+    affiliation: "Algebraic AI"
+references:
+  - type: article
+    title: "Infinite Atomized Semilattices"
+    authors:
+      - family-names: "Martin-Maroto"
+        given-names: "Fernando"
+      - family-names: "Ricciardo"
+        given-names: "Antonio"
+      - family-names: "Méndez"
+        given-names: "David"
+      - family-names: "G. de Polavieja"
+        given-names: "Gonzalo"
+    url: "https://arxiv.org/abs/2311.01389v3"
+    notes: "The text that this version of the library formalizes: arXiv:2311.01389v3"

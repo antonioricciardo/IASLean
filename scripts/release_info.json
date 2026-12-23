@@ -1,0 +1,21 @@
+{
+  "name": "IASLean",
+  "version": "3.0.0",
+  "date_released": "2026-12-23",
+  "doi": "10.5281/zenodo.25534449",
+  "repository": "https://github.com/antonioricciardo/IASLean",
+  "paper_arxiv": "2311.01389",
+  "paper_arxiv_version": "v3",
+  "paper_licence": "CC BY-NC-SA 4.0",
+  "paper_sha256": "cc7d59e3e6ad091eb1deb1b81ea0e0f3ff9053976c3dcd23ca80d8ad4df2e6a5",
+  "copyright_holder": "Algebraic AI",
+  "copyright_year": "2026",
+  "authors": [
+    {
+      "given": "Antonio",
+      "family": "Ricciardo",
+      "affiliation": "Algebraic AI",
+      "orcid": ""
+    }
+  ]
+}

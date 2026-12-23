@@ -1,0 +1,1061 @@
+
+== lake env lean scripts/AxiomAudit.lean ==
+'le_iff_join_eq_right' depends on axioms: [propext]
+'TermSet' does not depend on any axioms
+'TermSet.fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermSet.all' does not depend on any axioms
+'TermSet.IsComplete' does not depend on any axioms
+'TermSet.IsFinitary' does not depend on any axioms
+'TermSet.all_isComplete' does not depend on any axioms
+'TermSet.fin_isFinitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermSet.IsComplete.mem_of_nonempty' does not depend on any axioms
+'TermSet.mem_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermSet.mem_of_finite_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free' does not depend on any axioms
+'Free.constants' does not depend on any axioms
+'Free.constants_nonempty' does not depend on any axioms
+'Free.const' does not depend on any axioms
+'Free.constants_const' does not depend on any axioms
+'Free.constants_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free.le_def' does not depend on any axioms
+'Free.le_iff_constants_subset' does not depend on any axioms
+'Free.toAll' does not depend on any axioms
+'Free.toAll_injective' does not depend on any axioms
+'Free.toAll_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free.toAll_constants' does not depend on any axioms
+'Free.toAll_const' does not depend on any axioms
+'Free.ofFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free.ofFin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free.ofFin_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free.ofFin_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atom' does not depend on any axioms
+'Atom.Uc' does not depend on any axioms
+'Atom.Uc_nonempty' does not depend on any axioms
+'Atom.ofUc' does not depend on any axioms
+'Atom.ofUc_Uc' does not depend on any axioms
+'Atom.ext' does not depend on any axioms
+'Atom.Uc_injective' does not depend on any axioms
+'Atom.single' does not depend on any axioms
+'Atom.single_Uc' does not depend on any axioms
+'Atom.single_injective' depends on axioms: [propext, Quot.sound]
+'Atom.zero' does not depend on any axioms
+'Atom.zero_Uc' does not depend on any axioms
+'Atom.loSet' does not depend on any axioms
+'Atom.loSet_iff_exists' does not depend on any axioms
+'Atom.loSet_mono' does not depend on any axioms
+'Atom.loSet_singleton' depends on axioms: [propext, Quot.sound]
+'Atom.loSet_union' depends on axioms: [propext, Quot.sound]
+'Atom.loSet_sUnion' does not depend on any axioms
+'Atom.loSet_iUnion' does not depend on any axioms
+'Atom.single_loSet' depends on axioms: [propext, Quot.sound]
+'Atom.zero_loSet' depends on axioms: [propext, Quot.sound]
+'Free.lo' does not depend on any axioms
+'Free.lo_def' does not depend on any axioms
+'Free.lo_iff_loSet' does not depend on any axioms
+'Free.lo_mono' does not depend on any axioms
+'Free.lo_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free.lo_const' depends on axioms: [propext, Quot.sound]
+'Free.zero_lo' depends on axioms: [propext, Quot.sound]
+'Free.lo_toAll' does not depend on any axioms
+'Free.lo_ofFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Duple' does not depend on any axioms
+'IsDupleOver' does not depend on any axioms
+'IsDupleOf' does not depend on any axioms
+'IsFGDuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsDupleOf.isDupleOver' does not depend on any axioms
+'IsFGDuple.isDupleOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discriminates' does not depend on any axioms
+'discriminates_iff' does not depend on any axioms
+'Discriminates.mono_left' does not depend on any axioms
+'Discriminates.anti_right' does not depend on any axioms
+'Discriminates.of_singleton_left' does not depend on any axioms
+'Discriminates.exists_singleton_left' depends on axioms: [propext, Quot.sound]
+'atOrder' does not depend on any axioms
+'atOrder_refl' does not depend on any axioms
+'atOrder_trans' does not depend on any axioms
+'atOrder_of_subset' does not depend on any axioms
+'atOrder_anti_atoms' does not depend on any axioms
+'atOrder_union_left' does not depend on any axioms
+'atOrder_union_right' does not depend on any axioms
+'atOrder_union_left_iff' depends on axioms: [propext, Quot.sound]
+'atOrder_union_atoms' does not depend on any axioms
+'posTh' does not depend on any axioms
+'negTh' does not depend on any axioms
+'mem_posTh' does not depend on any axioms
+'mem_negTh' does not depend on any axioms
+'disjoint_posTh_negTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'posTh_union_negTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'posTh_anti' does not depend on any axioms
+'posTh_union_atoms' depends on axioms: [propext, Quot.sound]
+'negTh_union_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'La' does not depend on any axioms
+'mem_La' does not depend on any axioms
+'La_subset' does not depend on any axioms
+'La_mono' does not depend on any axioms
+'La_union' depends on axioms: [propext, Quot.sound]
+'atOrder_iff_La_subset' does not depend on any axioms
+'Compatible' does not depend on any axioms
+'compatible_iff_not_discriminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Compatible.anti' does not depend on any axioms
+'Omega' does not depend on any axioms
+'mem_Omega' does not depend on any axioms
+'subset_Omega' does not depend on any axioms
+'mem_Omega_iff_discriminates_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'posTh_union_of_subset_Omega' depends on axioms: [propext, Quot.sound]
+'mem_Omega_iff_posTh_insert' depends on axioms: [propext, Quot.sound]
+'posTh_Omega' depends on axioms: [propext, Quot.sound]
+'Omega_eq_of_posTh_eq' does not depend on any axioms
+'Omega_idem' depends on axioms: [propext, Quot.sound]
+'zero_mem_Omega' depends on axioms: [propext, Quot.sound]
+'Spawns' does not depend on any axioms
+'Spawns.mono' does not depend on any axioms
+'spawns_iff_La_nonempty' does not depend on any axioms
+'spawns_of_zero_mem' depends on axioms: [propext, Quot.sound]
+'spawns_insert_zero' depends on axioms: [propext, Quot.sound]
+'Presentation' does not depend on any axioms
+'Presentation.constM' does not depend on any axioms
+'Presentation.nu_const' does not depend on any axioms
+'Presentation.isLUB_constM_image' does not depend on any axioms
+'Presentation.nu_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nu_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.posTh' does not depend on any axioms
+'Presentation.negTh' does not depend on any axioms
+'Presentation.mem_posTh' does not depend on any axioms
+'Presentation.isDupleOf_of_mem_posTh' does not depend on any axioms
+'Presentation.pair_mem_posTh' does not depend on any axioms
+'Presentation.lo' does not depend on any axioms
+'Presentation.Omega' does not depend on any axioms
+'Presentation.mem_Omega' does not depend on any axioms
+'Presentation.FinitelyGenerated' does not depend on any axioms
+'Presentation.Complete' does not depend on any axioms
+'Presentation.finitelyGenerated_of_isFinitary' does not depend on any axioms
+'Presentation.complete_of_isComplete' does not depend on any axioms
+'Atomizes' does not depend on any axioms
+'Atomizes.nu_eq_iff' depends on axioms: [propext]
+'Atomizes.loSet_congr' does not depend on any axioms
+'Atomizes.lo_nu' does not depend on any axioms
+'Atomizes.lo_constM' depends on axioms: [propext, Quot.sound]
+'Atomizes.nu_isLUB'' depends on axioms: [propext, Quot.sound]
+'Atomizes.posTh_eq' depends on axioms: [propext, Quot.sound]
+'Atomizes.negTh_eq' depends on axioms: [propext, Quot.sound]
+'Atomizes.Omega_eq' depends on axioms: [propext, Quot.sound]
+'Atomizes.subset_Omega' depends on axioms: [propext, Quot.sound]
+'Atomizes.union_of_subset_Omega' depends on axioms: [propext]
+'atomizes_iff_posTh_eq' depends on axioms: [propext, Quot.sound]
+'SpelledAxioms' does not depend on any axioms
+'Atomizes.spelledAxioms' depends on axioms: [propext, Quot.sound]
+'SpelledAxioms.atomizes' depends on axioms: [propext]
+'atomizes_iff_exists_spelledAxioms' depends on axioms: [propext, Quot.sound]
+'SpelledAxioms.lo_eq_intrinsic' depends on axioms: [propext]
+'Free.isLUB_const_image' does not depend on any axioms
+'Pfree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pfree_fin_finitelyGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pfree_all_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'La_iUnion' depends on axioms: [propext, Quot.sound]
+'AxAS3' does not depend on any axioms
+'AxAS3b' does not depend on any axioms
+'AxAS4f' does not depend on any axioms
+'AxAntisymm' does not depend on any axioms
+'Determined' does not depend on any axioms
+'prop_2_13_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_13_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_13_3' does not depend on any axioms
+'SpelledAxioms.as4f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rem_2_12_as4_of_as4f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.La' does not depend on any axioms
+'Presentation.mem_La' does not depend on any axioms
+'Presentation.La_subset_atoms' does not depend on any axioms
+'Presentation.prop_2_14_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nu_iUnion_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_2_14_4_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.La_nu' depends on axioms: [propext, Quot.sound]
+'Atomizes.prop_2_14_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.prop_2_14_3' depends on axioms: [propext, Quot.sound]
+'Atomizes.prop_2_14_4' depends on axioms: [propext, Quot.sound]
+'Atomizes.prop_2_14_5' depends on axioms: [propext, Quot.sound]
+'Atomizes.lo_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.La_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.eq_iff_La_eq' depends on axioms: [propext, Quot.sound]
+'Atomizes.omega_atomizes' depends on axioms: [propext, Quot.sound]
+'Atomizes.mem_Omega_iff_posTh_insert' depends on axioms: [propext, Quot.sound]
+'Atomizes.le_iff_not_exists_omega_discriminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mem_Omega_Pfree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega_Pfree_eq_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univ_atomizes_Pfree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_2_19_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.lo_nu_of_mem_Omega' depends on axioms: [propext]
+'Atomizes.lo_sup_of_mem_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.prop_2_19_2' depends on axioms: [propext]
+'prop_2_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'posTh_insert_zero' depends on axioms: [propext, Quot.sound]
+'spawns_iff_cover' depends on axioms: [propext, Quot.sound]
+'spawns_iff_biUnion_Uc_eq_univ' depends on axioms: [propext, Quot.sound]
+'Atomizes.atomizes_insert_iff' depends on axioms: [propext, Quot.sound]
+'atomizes_iff_as3_and_cover' depends on axioms: [propext, Quot.sound]
+'Presentation.nu_eq_of_constM_eq' depends on axioms: [Quot.sound]
+'Presentation.atomizes_mono_terms' depends on axioms: [Quot.sound]
+'InterpHom' does not depend on any axioms
+'InterpHom.map_nu_of_subset' does not depend on any axioms
+'InterpHom.map_const' does not depend on any axioms
+'InterpHom.mono' depends on axioms: [propext]
+'InterpHom.id' does not depend on any axioms
+'InterpHom.comp' does not depend on any axioms
+'InterpHom.ext_of_map_nu' depends on axioms: [Quot.sound]
+'InterpHom.ext_apply' depends on axioms: [Quot.sound]
+'Presentation.nuHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nuHom_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterpHom.IsCompletion' does not depend on any axioms
+'InterpHom.IsCompletion.complete' does not depend on any axioms
+'InterpHom.IsCompletion.subset' does not depend on any axioms
+'Presentation.HasCompletion' does not depend on any axioms
+'Presentation.HasCompletion.allTerms' does not depend on any axioms
+'Presentation.InterpIso' does not depend on any axioms
+'Presentation.InterpIso.refl' does not depend on any axioms
+'Presentation.InterpIso.symm' does not depend on any axioms
+'Presentation.InterpIso.of_bijective' depends on axioms: [Classical.choice]
+'Atom.join' does not depend on any axioms
+'Atom.join_Uc' depends on axioms: [propext, Quot.sound]
+'Atom.le_iff_Uc_subset' depends on axioms: [propext, Quot.sound]
+'Atom.lt_iff_Uc_ssubset' depends on axioms: [propext, Quot.sound]
+'Atom.iJoin' depends on axioms: [Classical.choice]
+'Atom.iJoin_Uc' depends on axioms: [Classical.choice]
+'Atom.sJoin' depends on axioms: [Classical.choice]
+'Atom.sJoin_Uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atom.Wider' depends on axioms: [propext, Quot.sound]
+'Atom.wider_iff_Uc_ssubset' depends on axioms: [propext, Quot.sound]
+'Atom.wider_iff_lt' depends on axioms: [propext, Quot.sound]
+'Atom.loSet_join' depends on axioms: [propext, Quot.sound]
+'Atom.loSet_iJoin' depends on axioms: [Classical.choice]
+'Atom.loSet_sJoin' depends on axioms: [Classical.choice]
+'prop_3_3_1' depends on axioms: [propext, Quot.sound]
+'prop_3_3_2' depends on axioms: [propext, Quot.sound]
+'prop_3_3_3' depends on axioms: [Classical.choice]
+'prop_3_3_4' depends on axioms: [propext, Quot.sound]
+'cor_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_3_4_pair' depends on axioms: [propext, Quot.sound]
+'cor_3_4_sJoin' depends on axioms: [Classical.choice]
+'join_mem_Omega' depends on axioms: [propext, Quot.sound]
+'iJoin_mem_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.join_mem_Omega' depends on axioms: [propext, Quot.sound]
+'Presentation.iJoin_mem_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_3_3_5' depends on axioms: [propext, Quot.sound]
+'Free.transport' does not depend on any axioms
+'Free.constants_transport' does not depend on any axioms
+'Free.transport_mk' does not depend on any axioms
+'Free.transport_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Free.transport_const' does not depend on any axioms
+'Free.transport_transport' does not depend on any axioms
+'FreerHom' does not depend on any axioms
+'FreerOrAsFree' does not depend on any axioms
+'FreerHom.map_nu_transport' does not depend on any axioms
+'FreerHom.map_const' does not depend on any axioms
+'FreerHom.mono' depends on axioms: [propext]
+'FreerHom.id' does not depend on any axioms
+'FreerHom.comp' does not depend on any axioms
+'FreerHom.ext_of_map_nu' depends on axioms: [Quot.sound]
+'FreerHom.nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'freerOrAsFree_Pfree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nu_transport_le_of_posTh_subset' does not depend on any axioms
+'nu_transport_eq_of_posTh_subset' does not depend on any axioms
+'FreerHom.ofSubsetFun' depends on axioms: [Classical.choice]
+'FreerHom.ofSubsetFun_nu' depends on axioms: [Classical.choice]
+'FreerHom.ofPosThSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreerHom.ofPosThSubset_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'freerOrAsFree_iff_posTh_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreerHom.eq_iff_pair_mem_posTh' depends on axioms: [propext]
+'iso_of_posTh_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'interpIso_of_posTh_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'interpIso_of_freerOrAsFree_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dis' does not depend on any axioms
+'mem_dis' does not depend on any axioms
+'dis_subset' does not depend on any axioms
+'mem_dis_iff_discriminates' depends on axioms: [propext]
+'disSet' does not depend on any axioms
+'mem_disSet' depends on axioms: [propext, Quot.sound]
+'disSet_subset' depends on axioms: [propext, Quot.sound]
+'dis_eq_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dis_eq_empty_iff_mem_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.dis_nu' depends on axioms: [propext, Quot.sound]
+'prop_3_9_1' depends on axioms: [propext, Quot.sound]
+'prop_3_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spawned' does not depend on any axioms
+'Spawned.ofTerm' does not depend on any axioms
+'Spawned.ofTerm_val' does not depend on any axioms
+'Spawned.le_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spawned.sup_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spawned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spawned_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spawned_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_21_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'atomizes_spawned_of_spawns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_21_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spawned_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.toSpawned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.toSpawned_toFun_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.toSpawned_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.toSpawned_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_21_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_2_21_3'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spawned_lo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bool_eq_of_iff' does not depend on any axioms
+'bool_eq_sup_of_iff' does not depend on any axioms
+'bool_le_iff_imp' does not depend on any axioms
+'bool_eq_true_of_true_le' does not depend on any axioms
+'bool_isLUB_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atom.exists_notMem_Uc_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factorNu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factorNu_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factorNu_eq_false_of_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factorNu_const_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factor_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factor_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.atomizes_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factor_interpIso_spawned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.chi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.chi_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.chi_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.chiHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.chiHom_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.factorOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.prodMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.prodMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.IsSubdirectEmbedding' does not depend on any axioms
+'thm_2_22_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thm_2_22_1_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.mem_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.nu_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.U_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.atomOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.atomOf_Uc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.nu_eq_true_iff_loSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.exists_notMem_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.atomOf_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.pi_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.pi_nu_eq_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.thm_2_22_2_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.thm_2_22_2_lo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.thm_2_22_2_pi_eq_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.thm_2_22_2_atomizes_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Subdirect.thm_2_22_2_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thm_2_22_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thm_2_22_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thm_2_22_roundtrip_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'joinSet' depends on axioms: [propext, Quot.sound]
+'mem_joinSet' depends on axioms: [propext, Quot.sound]
+'fullCross' depends on axioms: [propext, Quot.sound]
+'fullCross_subset_Omega' depends on axioms: [propext, Quot.sound]
+'fullCross_spawns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'posTh_subset_fullCross' depends on axioms: [propext, Quot.sound]
+'mem_posTh_fullCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsFreest' does not depend on any axioms
+'IsFreest.posTh_eq' depends on axioms: [propext, Quot.sound]
+'IsFreest.union_posTh_trans' does not depend on any axioms
+'thm_3_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fullCross_of_mem_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_3_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'crossList' depends on axioms: [propext, Quot.sound]
+'crossList_nil' depends on axioms: [propext, Quot.sound]
+'crossList_cons' depends on axioms: [propext, Quot.sound]
+'crossList_isFreest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_3_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'crossSet' does not depend on any axioms
+'crossSet_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mem_crossSet' depends on axioms: [propext, Quot.sound]
+'fullCross_omega_eq' depends on axioms: [propext, Quot.sound]
+'Presentation.lem_3_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.zero_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.chosenAtoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.chosenAtoms_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.atomizes_chosenAtoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.atomizes_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'crossSet_spawns' depends on axioms: [propext, Quot.sound]
+'prop_3_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'crossSet_posTh_eq_crossList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Omega_univ_eq' depends on axioms: [propext, Quot.sound]
+'crossSet_univ_isFreest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zero_mem_crossSet_univ' depends on axioms: [propext, Quot.sound]
+'cor_3_21_1_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_3_21_1_freest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_3_21_1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_3_21_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_3_21_2_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupCongruence' does not depend on any axioms
+'SupCongruence.rel' does not depend on any axioms
+'SupCongruence.rel_refl' does not depend on any axioms
+'SupCongruence.rel_symm' does not depend on any axioms
+'SupCongruence.rel_trans' does not depend on any axioms
+'SupCongruence.rel_sup_congr' does not depend on any axioms
+'SupCongruence.ext' depends on axioms: [propext, Quot.sound]
+'SupCongruence.le_def' does not depend on any axioms
+'SupCongruence.sInf' does not depend on any axioms
+'SupCongruence.sInf_rel' does not depend on any axioms
+'SupCongruence.sInf_le' does not depend on any axioms
+'SupCongruence.le_sInf' does not depend on any axioms
+'SupCongruence.principal' does not depend on any axioms
+'SupCongruence.principal_rel' does not depend on any axioms
+'SupCongruence.principal_le_iff' does not depend on any axioms
+'SupCongruence.sSup' does not depend on any axioms
+'SupCongruence.le_sSup' does not depend on any axioms
+'SupCongruence.sSup_le' does not depend on any axioms
+'SupCongruence.join' does not depend on any axioms
+'SupCongruence.left_le_join' does not depend on any axioms
+'SupCongruence.right_le_join' does not depend on any axioms
+'SupCongruence.join_le' depends on axioms: [propext]
+'SupCongruence.Quot' does not depend on any axioms
+'SupCongruence.proj' does not depend on any axioms
+'SupCongruence.proj_eq' depends on axioms: [propext, Quot.sound]
+'SupCongruence.instMaxQuot' depends on axioms: [Quot.sound]
+'SupCongruence.proj_sup' depends on axioms: [Quot.sound]
+'SupCongruence.instSemilatticeSupQuot' depends on axioms: [propext, Quot.sound]
+'SupCongruence.proj_surjective' does not depend on any axioms
+'SupCongruence.proj_le' depends on axioms: [propext, Quot.sound]
+'SupCongruence.proj_mono' depends on axioms: [propext, Quot.sound]
+'SupCongruence.principal_join_eq' depends on axioms: [propext, Quot.sound]
+'SupCongruence.rel_of_rel_sup_both' depends on axioms: [propext]
+'SupCongruence.PrincipalRel' does not depend on any axioms
+'SupCongruence.PrincipalRel.symm' does not depend on any axioms
+'SupCongruence.PrincipalRel.trans' does not depend on any axioms
+'SupCongruence.PrincipalRel.sup_right' depends on axioms: [propext]
+'SupCongruence.principalCongr' depends on axioms: [propext]
+'SupCongruence.lem_3_25_1' depends on axioms: [propext]
+'SupCongruence.lem_3_25_1_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupCongruence.diag' does not depend on any axioms
+'SupCongruence.sSup_empty_rel' does not depend on any axioms
+'SupCongruence.comap' depends on axioms: [propext, Quot.sound]
+'SupCongruence.comap_rel' depends on axioms: [propext, Quot.sound]
+'SupCongruence.le_comap' depends on axioms: [propext, Quot.sound]
+'SupCongruence.quotCongr' depends on axioms: [propext, Quot.sound]
+'SupCongruence.quotCongr_rel_proj' depends on axioms: [propext, Quot.sound]
+'SupCongruence.comap_principal_proj' depends on axioms: [propext, Quot.sound]
+'posTh_lub_closed' does not depend on any axioms
+'Presentation.quotMap' does not depend on any axioms
+'Presentation.Aligned' depends on axioms: [propext, Quot.sound]
+'Presentation.quot' depends on axioms: [propext, Quot.sound]
+'Presentation.quot_T' depends on axioms: [propext, Quot.sound]
+'Presentation.quot_nu' depends on axioms: [propext, Quot.sound]
+'Presentation.quot_pair_mem_posTh' depends on axioms: [propext, Quot.sound]
+'Presentation.aligned_iff_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterpHom.ker' does not depend on any axioms
+'InterpHom.ker_rel' does not depend on any axioms
+'InterpHom.ker_proj_le' depends on axioms: [propext, Quot.sound]
+'FreerHom.ker' does not depend on any axioms
+'FreerHom.ker_rel' does not depend on any axioms
+'FreerHom.ker_proj_le' depends on axioms: [propext, Quot.sound]
+'negTh_Omega' depends on axioms: [propext, Quot.sound]
+'Presentation.crossSet_subset_presentation_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.kerCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.kerCongruence_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.pair_mem_posTh_iff_of_subset_Omega' depends on axioms: [propext]
+'Presentation.kerCongruence_rel_nu_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.kerCongruence_rel_of_mem_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.crossingCongruence' does not depend on any axioms
+'Presentation.thetaR_le_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.posTh_subset_spawned_crossSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.crossHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.crossHom_nu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.crossHom_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.crossHom_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thetaR_le_ker_hR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.kerCongruence_rel_sup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.kerCongruence_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.kerCongruence_quot_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.kerCongruence_quot_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.principal_le_crossingCongruence' does not depend on any axioms
+'Presentation.crossingCongruence_mono' does not depend on any axioms
+'Presentation.crossingCongruence_singleton' depends on axioms: [propext, Quot.sound]
+'Presentation.crossingCongruence_insert' depends on axioms: [propext, Quot.sound]
+'Presentation.crossingCongruence_pair_swap' depends on axioms: [propext, Quot.sound]
+'SupCongruence.sup'_rel_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_3_24_ab' depends on axioms: [propext, Quot.sound]
+'Presentation.projHom' depends on axioms: [propext, Quot.sound]
+'Presentation.projHom_toFun' depends on axioms: [propext, Quot.sound]
+'Presentation.projHom_ker' depends on axioms: [propext, Quot.sound]
+'Presentation.lem_3_24_bc' depends on axioms: [propext, Quot.sound]
+'Presentation.lem_3_24_ca' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_3_24_freer' depends on axioms: [propext, Quot.sound]
+'Presentation.lem_3_24_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_3_24_finitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.quot_ker_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.quot_ker_interpIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.ker_nu_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.quot_ker_nu_interpIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_3_25_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_3_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.quot_models_of_thetaR_le' depends on axioms: [propext, Quot.sound]
+'Presentation.thm_3_26_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_hR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_iff_hR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_1_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.aligned_join_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_2_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_2_hR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_2_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.pairDuples' does not depend on any axioms
+'Presentation.fgCongruence' does not depend on any axioms
+'Presentation.pairDuples_isDupleOf' does not depend on any axioms
+'Presentation.pairDuples_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.crossingCongruence_pairDuples' depends on axioms: [propext, Quot.sound]
+'Presentation.thm_3_26_2_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_3_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_3_crossSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_3_26_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.crossingCongruence_rel_iff_exists_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_3_27_mpr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_3_27_mp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_3_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.Const' does not depend on any axioms
+'IASExamples.Chain.q' does not depend on any axioms
+'IASExamples.Chain.sm' does not depend on any axioms
+'IASExamples.Chain.γ' does not depend on any axioms
+'IASExamples.Chain.γ_sm' does not depend on any axioms
+'IASExamples.Chain.γ_q' does not depend on any axioms
+'IASExamples.Chain.nuM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuM_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuM_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuM_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.PM_constM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuM_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.γ_sm_le_q' depends on axioms: [propext, Quot.sound]
+'IASExamples.Chain.γ_sm_le_sm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.γN' does not depend on any axioms
+'IASExamples.Chain.γN_q' does not depend on any axioms
+'IASExamples.Chain.γN_sm' depends on axioms: [propext]
+'IASExamples.Chain.nuN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuN_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuN_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuN_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.PN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.PN_constM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.t₀' does not depend on any axioms
+'IASExamples.Chain.nuM_t0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuN_t0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.qt0_posTh_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.qt0_not_posTh_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.qt0_pos_M_neg_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.π' depends on axioms: [propext, Quot.sound]
+'IASExamples.Chain.π_top' depends on axioms: [propext, Quot.sound]
+'IASExamples.Chain.π_ne_top' depends on axioms: [propext, Quot.sound]
+'IASExamples.Chain.π_gamma' depends on axioms: [propext, Quot.sound]
+'IASExamples.Chain.π_map_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.π_constM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.π_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.π_not_interpPreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.π_surjective_hom_not_interpPreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.R' does not depend on any axioms
+'IASExamples.Chain.mem_R' does not depend on any axioms
+'IASExamples.Chain.R_isDupleOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.nuM_mk_sm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.collapse_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.collapse_rel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.collapse_rel_of_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.thetaR_rel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.thetaR_rel_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.crossingCongruence_eq_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.crossingCongruence_rel_iff_π' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.thetaR_rel_const_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.not_thetaR_rel_t0_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.not_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.exists_crossingCongruence_le_upTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.cor_3_27_condition_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.class_zero_no_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.not_thetaR_rel_zero_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.rel_all_of_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.ker_hR_rel_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.crossing_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.thetaR_ne_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Chain.thetaR_lt_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atom.loSet_mono_Uc' does not depend on any axioms
+'mem_diff_singleton_of_ne' does not depend on any axioms
+'ne_of_mem_diff_singleton' does not depend on any axioms
+'mem_of_mem_diff_singleton' does not depend on any axioms
+'Reducible' does not depend on any axioms
+'IsJoinOfAtoms' does not depend on any axioms
+'nonempty_of_Uc_eq_biUnion' depends on axioms: [propext, Quot.sound]
+'Reducible.mono' does not depend on any axioms
+'Reducible.exists_component' depends on axioms: [propext, Quot.sound]
+'Reducible.isJoinOf' does not depend on any axioms
+'isJoinOf_self_of_mem' depends on axioms: [propext, Quot.sound]
+'reducible_iff_sJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reducible.mem_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_1_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullPinMem' does not depend on any axioms
+'discriminates_pinning' depends on axioms: [propext, Quot.sound]
+'fullPinMem_of_isComplete' does not depend on any axioms
+'fullPinMem_of_finite_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'not_fullPinMem_zero' does not depend on any axioms
+'exists_other_discriminator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'removable_iff_reducible_of_fullPinMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thm_4_3_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_5_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemovabilityCriterion' does not depend on any axioms
+'RemovabilityCriterion.exists_discriminator' depends on axioms: [propext, Quot.sound]
+'posTh_diff_insert_iff_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'spawns_diff_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_term_subset_compl_of_nonempty' does not depend on any axioms
+'Atom.not_loSet_iff_subset_compl' does not depend on any axioms
+'Atom.Uc_subset_of_not_loSet_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedundantM' does not depend on any axioms
+'WRDiscrM' does not depend on any axioms
+'NonRedundantM' does not depend on any axioms
+'NonWRDiscrM' does not depend on any axioms
+'RSetM' does not depend on any axioms
+'WRDSetM' does not depend on any axioms
+'NRSetM' does not depend on any axioms
+'NWRDSetM' does not depend on any axioms
+'mem_RSetM' does not depend on any axioms
+'mem_WRDSetM' does not depend on any axioms
+'mem_NRSetM' does not depend on any axioms
+'mem_NWRDSetM' does not depend on any axioms
+'redundantM_congr_posTh' does not depend on any axioms
+'nonRedundantM_congr_posTh' depends on axioms: [propext]
+'lem_4_8_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mem_Omega_of_wrDiscrM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nonWRDiscrM_iff_exists_unique_discriminator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nwrdSetM_subset_of_posTh_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wrDiscrM_of_redundantM' depends on axioms: [propext, Quot.sound]
+'redundantM_of_wrDiscrM_of_fullPinMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nwrdSetM_subset_nrSetM' depends on axioms: [propext, Quot.sound]
+'nonRedundantM_iff_nonWRDiscrM_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zero_mem_of_spawns_of_nonRedundantM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_18_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RdcSet' does not depend on any axioms
+'IrrSet' does not depend on any axioms
+'mem_RdcSet' does not depend on any axioms
+'mem_IrrSet' does not depend on any axioms
+'irrSet_subset' does not depend on any axioms
+'rdcSet_mono' does not depend on any axioms
+'rSetM_eq' does not depend on any axioms
+'nrSetM_eq' depends on axioms: [propext, Quot.sound]
+'WRDiscr' does not depend on any axioms
+'WRDSet' does not depend on any axioms
+'mem_WRDSet' does not depend on any axioms
+'wrDiscr_iff_const_duples' depends on axioms: [propext, Quot.sound]
+'wrDiscrM_iff' depends on axioms: [propext, Quot.sound]
+'zero_wrDiscr' depends on axioms: [propext, Quot.sound]
+'wrDiscr_iff_criterion' depends on axioms: [propext, Quot.sound]
+'wrDiscr_of_reducible' depends on axioms: [propext, Quot.sound]
+'Atom.compl_nonempty_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsJoinOfAtoms.exists_component' depends on axioms: [propext, Quot.sound]
+'atomizes_of_forall_isJoinOf' depends on axioms: [propext, Quot.sound]
+'WeaklyRedundant' does not depend on any axioms
+'WRSet' does not depend on any axioms
+'mem_WRSet' does not depend on any axioms
+'WeaklyRedundantM' does not depend on any axioms
+'NonWeaklyRedundantM' does not depend on any axioms
+'WRSetM' does not depend on any axioms
+'NWRSetM' does not depend on any axioms
+'mem_WRSetM' does not depend on any axioms
+'mem_NWRSetM' does not depend on any axioms
+'weaklyRedundant_iff' depends on axioms: [propext, Quot.sound]
+'WeaklyRedundant.wrDiscr' depends on axioms: [propext, Quot.sound]
+'weaklyRedundantM_iff' does not depend on any axioms
+'WeaklyRedundantM.wrDiscrM' does not depend on any axioms
+'weaklyRedundant_iff_wrDiscr_of_ne_zero' depends on axioms: [propext, Quot.sound]
+'weaklyRedundantM_iff_wrDiscrM_of_ne_zero' depends on axioms: [propext, Quot.sound]
+'nonWeaklyRedundantM_iff_nonWRDiscrM_of_ne_zero' depends on axioms: [propext, Quot.sound]
+'lem_4_8_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lem_4_8_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_9_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_11_1_theory' depends on axioms: [propext, Quot.sound]
+'prop_4_18_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atomizes.of_subset_of_subset_Omega' depends on axioms: [propext, Quot.sound]
+'Presentation.zero_mem_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Removable' does not depend on any axioms
+'Presentation.RemSet' does not depend on any axioms
+'Presentation.mem_RemSet' does not depend on any axioms
+'Presentation.RM' does not depend on any axioms
+'Presentation.NRM' does not depend on any axioms
+'Presentation.RemM' does not depend on any axioms
+'Presentation.NRemM' does not depend on any axioms
+'Presentation.WRDM' does not depend on any axioms
+'Presentation.NWRDM' does not depend on any axioms
+'Presentation.mem_NRemM' does not depend on any axioms
+'Presentation.mem_NWRDM' does not depend on any axioms
+'Presentation.rM_eq' depends on axioms: [propext, Quot.sound]
+'Presentation.nrM_eq' depends on axioms: [propext, Quot.sound]
+'Presentation.removable_iff_of_atomizes' depends on axioms: [propext, Quot.sound]
+'zero_reducible_iff_cover' depends on axioms: [propext, Quot.sound]
+'Presentation.zero_removable_iff_reducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.zero_nonRedundant_iff_exists_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.zero_mem_NRM_iff_exists_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_1_general' depends on axioms: [propext, Quot.sound]
+'Presentation.prop_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rdcSet_subset_rM' depends on axioms: [propext, Quot.sound]
+'Presentation.rM_subset_remM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nremM_subset_nrM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nremM_subset_of_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nremM_eq_sInter_atomizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsLeastAtomization' does not depend on any axioms
+'Presentation.isLeastAtomization_nrem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsLeastAtomization.eq_nrem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.exists_isLeastAtomization_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.mem_Omega_of_wrDiscr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_4_8_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_18_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nwrdM_subset_nrM' depends on axioms: [propext, Quot.sound]
+'Presentation.removable_iff_wrDiscr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zero_weaklyRedundant_iff_reducible' depends on axioms: [propext, Quot.sound]
+'Presentation.WRM' does not depend on any axioms
+'Presentation.NWRM' does not depend on any axioms
+'Presentation.mem_WRM' does not depend on any axioms
+'Presentation.mem_NWRM' does not depend on any axioms
+'Presentation.wrM_eq' depends on axioms: [propext, Quot.sound]
+'Presentation.nwrM_eq' depends on axioms: [propext, Quot.sound]
+'Presentation.mem_NWRM_iff_mem_NWRDM' depends on axioms: [propext, Quot.sound]
+'Presentation.zero_mem_WRM_iff_mem_RM' depends on axioms: [propext, Quot.sound]
+'Presentation.spawns_diff_singleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.removable_iff_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.wrM_eq_remM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nwrM_eq_nremM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_4_8_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.lem_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_10_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_10_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsLeastAtomization.eq_nwrM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_11_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_18_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.Pins' does not depend on any axioms
+'Presentation.Pinned' does not depend on any axioms
+'Presentation.not_pins_zero' does not depend on any axioms
+'Presentation.fullPin_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.AscendingChainCondition' does not depend on any axioms
+'Presentation.acc_iff_no_chain' depends on axioms: [Classical.choice]
+'Presentation.fullPin_pins_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.pinned_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.pins_isLUB' does not depend on any axioms
+'Presentation.nu_eq_of_pins' does not depend on any axioms
+'Presentation.pinAtom' does not depend on any axioms
+'Presentation.pinAtom_Uc' does not depend on any axioms
+'Presentation.pinAtom_mem_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.pins_pinAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.reducible_of_pins_of_wrDiscr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.removable_iff_reducible_of_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.remSet_eq_rdcSet_of_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rdcSet_eq_rM_of_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_11_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rM_eq_wrM_of_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nrM_eq_nwrM_of_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nrM_subset_of_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rM_eq_wrM_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nrM_eq_nwrM_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nrM_subset_of_atomizes_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.exists_isLeastAtomization_iff_of_isComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.wellFounded_gt_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.exists_maximal_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.exists_finite_join_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.complete_and_finitelyGenerated_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.exists_finite_pins_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.pinned_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.const_term_mem_posTh_iff' depends on axioms: [Quot.sound]
+'Presentation.readings_Omega_eq_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.readings_atomizes_iff_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.readings_agree_of_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsClosedC' does not depend on any axioms
+'Presentation.rem_4_32_compatible_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_nonRedundantM_component_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_nonRedundantM_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_mem_omega_isJoinOf_nonRedundantM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nr_atomizes_of_forall_isJoinOf' depends on axioms: [propext, Quot.sound]
+'prop_4_15_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fullCross_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'crossList_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_4_16_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'singletonAtoms' does not depend on any axioms
+'atOrder_singletonAtoms_iff' depends on axioms: [propext, Quot.sound]
+'spawns_singletonAtoms' depends on axioms: [propext, Quot.sound]
+'isFreest_empty_singletonAtoms' depends on axioms: [propext, Quot.sound]
+'crossList_spawns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_4_17_crossList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.isJoinOf_nrM_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.isLeastAtomization_nwrM_of_isFreest_of_isComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'mem_posTh_iff_restrict_all' does not depend on any axioms
+'posTh_eq_restrict_all' depends on axioms: [propext, Quot.sound]
+'mem_negTh_iff_restrict_all' does not depend on any axioms
+'posTh_subset_posTh_all' does not depend on any axioms
+'omega_all_subset_omega' does not depend on any axioms
+'prop_4_19_2_atoms' depends on axioms: [propext, Quot.sound]
+'posTh_eq_of_posTh_all_eq' depends on axioms: [propext, Quot.sound]
+'CompletelyEquivalent' does not depend on any axioms
+'CompletelyEquivalent.symm' does not depend on any axioms
+'mem_of_mem_nonRedundantM_of_completelyEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_21_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thm_4_22_isFreest' depends on axioms: [propext, Quot.sound]
+'cor_4_23_theory' depends on axioms: [propext, Quot.sound]
+'Free.lift' does not depend on any axioms
+'Free.constants_lift' does not depend on any axioms
+'AscendingChain' depends on axioms: [propext, Quot.sound]
+'antitone_of_succ_subset' depends on axioms: [propext, Quot.sound]
+'subset_total_of_succ_subset' depends on axioms: [propext, Quot.sound]
+'exists_min_trace_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_min_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain_inter_finite_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_trace_empty_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'limit_mem_Omega_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'limit_mem_Omega_and_wrDiscrM_of_ascendingChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'redundantM_has_narrower' depends on axioms: [propext, Quot.sound]
+'redundantM_notUnionNR_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_redundantM_notUnionNR_narrower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_25_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_26_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'chain_Uc_of_isChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_29_discriminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_29_mem_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_29_wrDiscr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_29_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_29_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_29_ascending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LimitAtom' does not depend on any axioms
+'LimitAtom.weaklyRedundantM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nextAtom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nextAtom_of_not_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nextAtom_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nextAtom_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'atomChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'atomChain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'atomChain_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thm_4_31_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isJoinOf_nrSetM_of_mem_Omega_of_finitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_29_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_4_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_33_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_discriminates_of_not_atOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_biUnion_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wrDiscrM_or_pinnedWeak_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wrDiscrM_or_exists_term_of_coinfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'redundantM_of_wrDiscrM_of_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cor_4_38_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.mem_NWRDM_iff_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.pins_fullPin_of_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.nrM_diff_nwrM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_34_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'prop_4_35_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_37_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_37_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermSet.eq_of_isComplete' depends on axioms: [propext, Quot.sound]
+'InterpHom.le_iff_of_injective' depends on axioms: [propext]
+'Presentation.posTh_agree_of_isCompletion' depends on axioms: [propext]
+'Presentation.nu_le_iff_of_agree' depends on axioms: [propext]
+'Presentation.completionMap' depends on axioms: [Classical.choice]
+'Presentation.completionMap_nu' depends on axioms: [propext, Classical.choice]
+'Presentation.completionHomOfAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.completionHomOfAgree_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_19_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_19_2' depends on axioms: [propext, Quot.sound]
+'Presentation.omega_subset_of_hasCompletion' depends on axioms: [propext]
+'Presentation.IsFreestCompletion' does not depend on any axioms
+'Presentation.thm_4_22_Omega_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.posTh_agree_spawned_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_4_22_hasCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_4_22_freer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.thm_4_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsFreestCompletion.posTh_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsFreestCompletion.freerOrAsFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsFreestCompletion.interpIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsFreestCompletion.atomizes_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.omega_congr_posTh' does not depend on any axioms
+'Presentation.cor_4_23_spawned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.cor_4_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsFreestCompletion.nrM_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.posTh_agree_spawned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.hasCompletion_spawned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.prop_4_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.resAtom' depends on axioms: [propext]
+'IASExamples.resAtom_Uc' depends on axioms: [propext]
+'IASExamples.A13' depends on axioms: [propext]
+'IASExamples.resAtom_mem_A13' depends on axioms: [propext]
+'IASExamples.res_split' depends on axioms: [propext, Quot.sound]
+'IASExamples.ex_4_13_atomizes_freest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.zero_mem_A13' depends on axioms: [propext, Quot.sound]
+'IASExamples.ex_4_13_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_Omega_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_NWR_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_no_least_atomization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_single_irredundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_nr_atomizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.reducible_of_mem_A13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Uc_infinite_of_mem_A13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.eta13' does not depend on any axioms
+'IASExamples.eta13_Uc' does not depend on any axioms
+'IASExamples.ex_4_13_eta_rM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_eta_not_reducible_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_prop_4_5_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.Mc13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_atomizes_Mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_duple_pos_Mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_Mc_ne_freest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_redundant_Mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_NWR_Mc_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_NR_Mc_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_13_every_compatible_redundant_Mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.chain13' depends on axioms: [propext]
+'IASExamples.chain13_Uc' depends on axioms: [propext]
+'IASExamples.chain13_ascending' depends on axioms: [propext, Quot.sound]
+'IASExamples.chain13_iInter' depends on axioms: [propext, Quot.sound]
+'IASExamples.ex_4_13_single_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.single_not_reducible' depends on axioms: [propext, Quot.sound]
+'IASExamples.phiA0_24' does not depend on any axioms
+'IASExamples.phiA0_24_Uc' does not depend on any axioms
+'IASExamples.phiA1_24' does not depend on any axioms
+'IASExamples.phiA1_24_Uc' does not depend on any axioms
+'IASExamples.A24' does not depend on any axioms
+'IASExamples.ex_4_24_Omega_B_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_single_nonRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.single_wrDiscrM_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_single_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_B_nonRedundant_weaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_phi0_notMem_A' depends on axioms: [propext, Quot.sound]
+'IASExamples.ex_4_24_phi0_not_isJoinOf_A' depends on axioms: [propext, Quot.sound]
+'IASExamples.ex_4_24_isJoinOf_B' depends on axioms: [propext, Quot.sound]
+'IASExamples.ex_4_24_completelyEquivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.r24' does not depend on any axioms
+'IASExamples.ex_4_24_r_not_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_A_posTh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_A_spawns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_A_atomizes_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.MA24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_A_atomizes_MA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_r_pos_MA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_MA_not_freest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_B_atomizes_freest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_24_freest_eq_Ftilde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.φ36' does not depend on any axioms
+'IASExamples.φ36_Uc' does not depend on any axioms
+'IASExamples.A36' does not depend on any axioms
+'IASExamples.chain36_loSet_single' depends on axioms: [propext, Quot.sound]
+'IASExamples.chain36_atOrder_single' depends on axioms: [propext, Quot.sound]
+'IASExamples.chain36_mem_posTh_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_36_Omega_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_36_zero_redundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.phi36_nonWRDiscrM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_36_coinfinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_36_nonWeaklyRedundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_36_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_36_fullPin_not_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.ex_4_36_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.nuFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.nuFin_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.nuFin_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.nuFin_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.PF_constM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.nuFin_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiInf' does not depend on any axioms
+'IASExamples.InfiniteChain.Kc' does not depend on any axioms
+'IASExamples.InfiniteChain.q_mem_Kc' depends on axioms: [propext, Quot.sound]
+'IASExamples.InfiniteChain.sm_mem_Kc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.sm_mem_Kc_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC' depends on axioms: [propext, Quot.sound]
+'IASExamples.InfiniteChain.phiC_Uc' depends on axioms: [propext, Quot.sound]
+'IASExamples.InfiniteChain.A4' depends on axioms: [propext, Quot.sound]
+'IASExamples.InfiniteChain.coe_succ_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC_succ_eq_pinAtom_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC_succ_eq_pinAtom_PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.isLUB_sm_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiInf_lower' does not depend on any axioms
+'IASExamples.InfiniteChain.upset_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.mem_Uc_of_compatible_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.Omega_PF_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiInf_mem_Omega_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC_mem_Omega_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.Omega_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.not_reducible_of_mem_Omega_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.NR_PF_eq_Omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.A4_subset_Omega_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.A4_atomizes_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.insert_phiInf_atomizes_PF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiInf_not_mem_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiInf_not_reducible_A4' depends on axioms: [propext, Quot.sound]
+'IASExamples.InfiniteChain.phiInf_mem_WRM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiInf_mem_NRM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC_succ_unique_discriminator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC_succ_mem_NWRM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiC_zero_mem_NWRM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.A4_eq_NWRM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.A4_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.NR_PF_not_subset_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.topDuple' does not depend on any axioms
+'IASExamples.InfiniteChain.top_duple_pos_PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.phiInf_not_mem_Omega_PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.mem_Uc_of_compatible_PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.A4_subset_Omega_PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.Omega_PM_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.A4_atomizes_PM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IASExamples.InfiniteChain.insert_phiInf_different' depends on axioms: [propext, Quot.sound]
+'IASExamples.InfiniteChain.not_atomizes_PM_insert_phiInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sInfIrred' does not depend on any axioms
+'sInfIrred.ne_top' depends on axioms: [propext, Quot.sound]
+'sInfIrred.infIrred' depends on axioms: [propext, Quot.sound]
+'sInfIrred_iff_lt_sInf_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompactElement.exists_sInfIrred_of_not_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sInf_sInfIrred_ge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_sInfIrred_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosureOperator.IsFinitary' does not depend on any axioms
+'ClosureOperator.directedOn_coe_image' does not depend on any axioms
+'ClosureOperator.IsFinitary.isClosed_sSup_coe_image' does not depend on any axioms
+'ClosureOperator.IsFinitary.isCompactElement_toCloseds' depends on axioms: [propext, Quot.sound]
+'ClosureOperator.instCompleteLatticeCloseds' depends on axioms: [propext, Quot.sound]
+'ClosureOperator.coe_sInf_closeds' depends on axioms: [propext, Quot.sound]
+'ClosureOperator.IsFinitary.coe_sSup_closeds' depends on axioms: [propext, Quot.sound]
+'ClosureOperator.sSup_toCloseds_compact_le_eq' depends on axioms: [propext, Quot.sound]
+'ClosureOperator.IsFinitary.isCompactlyGenerated_closeds' depends on axioms: [propext, Quot.sound]
+'ClosureOperator.isFinitary_of_forall_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Set.isCompactElement_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Set.isCompactlyGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rem_4_32_discriminates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rem_4_32_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Atom.compl_Uc_eq_sInter_of_Uc_eq_biUnion' depends on axioms: [propext, Quot.sound]
+'Presentation.isClosedC_univ' does not depend on any axioms
+'Presentation.isClosedC_sInter' does not depend on any axioms
+'Presentation.exists_atom_of_isClosedC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.isClosedC_ne_univ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rem_4_32_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.IsCMIClosedC' does not depend on any axioms
+'Presentation.rem_4_32_nr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rem_4_32_prop_4_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.closureC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.closureC_isClosed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.closureC_isFinitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.closureC_isCompactlyGenerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.coe_sInf_closureC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.sInfIrred_closeds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rem_4_32_birkhoffFrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.rem_4_32_thm_4_31_birkhoffFrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sweep: 1360 constants of the library; axioms used: [Classical.choice, Quot.sound, propext]. OK

@@ -1,0 +1,3 @@
+# The same bytes on every system: the documents are compared with the sources byte for byte.
+* text=auto eol=lf
+*.pdf binary

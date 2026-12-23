@@ -1,0 +1,174 @@
+
+== lake build InfiniteAtomizedSemilattices.IASBasic ==
+✔ [624/624] Built InfiniteAtomizedSemilattices.IASBasic (19s)
+Build completed successfully (624 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASAtoms ==
+✔ [649/649] Built InfiniteAtomizedSemilattices.IASAtoms (8.7s)
+Build completed successfully (649 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASDuples ==
+✔ [650/650] Built InfiniteAtomizedSemilattices.IASDuples (8.1s)
+Build completed successfully (650 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASTheories ==
+✔ [651/651] Built InfiniteAtomizedSemilattices.IASTheories (8.8s)
+Build completed successfully (651 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASPresentation ==
+✔ [654/654] Built InfiniteAtomizedSemilattices.IASPresentation (8.6s)
+Build completed successfully (654 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASAxiomLemmas ==
+✔ [655/655] Built InfiniteAtomizedSemilattices.IASAxiomLemmas (8.5s)
+Build completed successfully (655 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASCompatibleAtoms ==
+✔ [655/655] Built InfiniteAtomizedSemilattices.IASCompatibleAtoms (8.4s)
+Build completed successfully (655 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASTermsMonotone ==
+✔ [655/655] Built InfiniteAtomizedSemilattices.IASTermsMonotone (8.6s)
+Build completed successfully (655 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASInterpHom ==
+✔ [655/655] Built InfiniteAtomizedSemilattices.IASInterpHom (9.1s)
+Build completed successfully (655 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASAtomJoin ==
+✔ [656/656] Built InfiniteAtomizedSemilattices.IASAtomJoin (8.6s)
+Build completed successfully (656 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASFreedom ==
+✔ [657/657] Built InfiniteAtomizedSemilattices.IASFreedom (10s)
+Build completed successfully (657 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASSpawned ==
+✔ [659/659] Built InfiniteAtomizedSemilattices.IASSpawned (9.5s)
+Build completed successfully (659 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASSubdirect ==
+✔ [660/660] Built InfiniteAtomizedSemilattices.IASSubdirect (9.3s)
+Build completed successfully (660 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASFullCrossing ==
+✔ [943/943] Built InfiniteAtomizedSemilattices.IASFullCrossing (11s)
+Build completed successfully (943 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASCrossingSets ==
+✔ [945/945] Built InfiniteAtomizedSemilattices.IASCrossingSets (9.4s)
+Build completed successfully (945 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASSupCongruence ==
+✔ [625/625] Built InfiniteAtomizedSemilattices.IASSupCongruence (9.1s)
+Build completed successfully (625 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASCongruences ==
+✔ [947/947] Built InfiniteAtomizedSemilattices.IASCongruences (9.6s)
+Build completed successfully (947 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASAlignment ==
+✔ [948/948] Built InfiniteAtomizedSemilattices.IASAlignment (9.2s)
+Build completed successfully (948 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASExampleChain ==
+✔ [963/963] Built InfiniteAtomizedSemilattices.IASExampleChain (9.0s)
+Build completed successfully (963 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASPinningTerms ==
+✔ [657/657] Built InfiniteAtomizedSemilattices.IASPinningTerms (8.0s)
+Build completed successfully (657 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASRedundancy ==
+✔ [658/658] Built InfiniteAtomizedSemilattices.IASRedundancy (9.8s)
+Build completed successfully (658 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASRemovability ==
+✔ [948/948] Built InfiniteAtomizedSemilattices.IASRemovability (8.9s)
+Build completed successfully (948 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASPinned ==
+✔ [933/949] Built InfiniteAtomizedSemilattices.IASBasic (8.2s)
+✔ [934/949] Built InfiniteAtomizedSemilattices.IASAtoms (8.0s)
+✔ [935/949] Built InfiniteAtomizedSemilattices.IASDuples (8.7s)
+✔ [936/949] Built InfiniteAtomizedSemilattices.IASTheories (8.0s)
+✔ [937/949] Built InfiniteAtomizedSemilattices.IASPresentation (9.2s)
+✔ [938/949] Built InfiniteAtomizedSemilattices.IASInterpHom (9.2s)
+✔ [939/949] Built InfiniteAtomizedSemilattices.IASCompatibleAtoms (9.2s)
+✔ [940/949] Built InfiniteAtomizedSemilattices.IASAxiomLemmas (9.4s)
+✔ [941/949] Built InfiniteAtomizedSemilattices.IASAtomJoin (8.5s)
+✔ [942/949] Built InfiniteAtomizedSemilattices.IASFreedom (8.7s)
+✔ [943/949] Built InfiniteAtomizedSemilattices.IASPinningTerms (8.9s)
+✔ [944/949] Built InfiniteAtomizedSemilattices.IASSpawned (9.3s)
+✔ [945/949] Built InfiniteAtomizedSemilattices.IASFullCrossing (9.0s)
+✔ [946/949] Built InfiniteAtomizedSemilattices.IASRedundancy (8.3s)
+✔ [947/949] Built InfiniteAtomizedSemilattices.IASCrossingSets (8.5s)
+✔ [948/949] Built InfiniteAtomizedSemilattices.IASRemovability (9.1s)
+✔ [949/949] Built InfiniteAtomizedSemilattices.IASPinned (8.9s)
+Build completed successfully (949 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASChainCondition ==
+✔ [950/951] Built InfiniteAtomizedSemilattices.IASTermsMonotone (8.4s)
+✔ [951/951] Built InfiniteAtomizedSemilattices.IASChainCondition (8.8s)
+Build completed successfully (951 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASBirkhoffFrink ==
+✔ [656/656] Built InfiniteAtomizedSemilattices.IASBirkhoffFrink (8.4s)
+Build completed successfully (656 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASAtomCardinality ==
+✔ [950/950] Built InfiniteAtomizedSemilattices.IASAtomCardinality (9.4s)
+Build completed successfully (950 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASCompletions ==
+✔ [951/951] Built InfiniteAtomizedSemilattices.IASCompletions (9.4s)
+Build completed successfully (951 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASLimitAtoms ==
+✔ [954/954] Built InfiniteAtomizedSemilattices.IASLimitAtoms (10s)
+Build completed successfully (954 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASClassification ==
+✔ [955/955] Built InfiniteAtomizedSemilattices.IASClassification (8.0s)
+Build completed successfully (955 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASFreestCompletion ==
+✔ [955/955] Built InfiniteAtomizedSemilattices.IASFreestCompletion (10s)
+Build completed successfully (955 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASExampleEveryRedundant ==
+✔ [956/956] Built InfiniteAtomizedSemilattices.IASExampleEveryRedundant (9.0s)
+Build completed successfully (956 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASExamplesCompletionChain ==
+✔ [957/957] Built InfiniteAtomizedSemilattices.IASExamplesCompletionChain (9.1s)
+Build completed successfully (957 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASExampleInfiniteChain ==
+✔ [964/968] Built InfiniteAtomizedSemilattices.IASSupCongruence (8.3s)
+✔ [965/968] Built InfiniteAtomizedSemilattices.IASCongruences (9.2s)
+✔ [966/968] Built InfiniteAtomizedSemilattices.IASAlignment (9.2s)
+✔ [967/968] Built InfiniteAtomizedSemilattices.IASExampleChain (9.7s)
+✔ [968/968] Built InfiniteAtomizedSemilattices.IASExampleInfiniteChain (10s)
+Build completed successfully (968 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASMathlibCompletelyIrreducible ==
+✔ [791/791] Built InfiniteAtomizedSemilattices.IASMathlibCompletelyIrreducible (10s)
+Build completed successfully (791 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASMathlibFinitaryClosure ==
+✔ [790/790] Built InfiniteAtomizedSemilattices.IASMathlibFinitaryClosure (9.0s)
+Build completed successfully (790 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASBirkhoffFrinkAtoms ==
+✔ [956/956] Built InfiniteAtomizedSemilattices.IASBirkhoffFrinkAtoms (9.2s)
+Build completed successfully (956 jobs).
+
+== lake build InfiniteAtomizedSemilattices.IASBirkhoffFrinkLattice ==
+✔ [987/987] Built InfiniteAtomizedSemilattices.IASBirkhoffFrinkLattice (9.6s)
+Build completed successfully (987 jobs).
+
+== lake build ==
+✔ [999/1001] Built InfiniteAtomizedSemilattices.IASSubdirect (10s)
+✔ [1000/1001] Built InfiniteAtomizedSemilattices (9.8s)
+Build completed successfully (1001 jobs).
