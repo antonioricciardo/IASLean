@@ -25,8 +25,10 @@ Design choices:
 Choice: `Presentation.chosenAtoms` chooses `φ_s` for each negative duple `s`
 (`Classical.choose`), as the paper's proof does.
 -/
-import InfiniteAtomizedSemilattices.IASFullCrossing
-import InfiniteAtomizedSemilattices.IASSpawned
+module
+
+public import InfiniteAtomizedSemilattices.IASFullCrossing
+public import InfiniteAtomizedSemilattices.IASSpawned
 
 /-!
 # IASLean §3 — crossing a set of duples, atomizability, freest models (Def 3.17,
@@ -40,12 +42,14 @@ Lem 3.18, Thm 3.19, Prop 3.20, Cor 3.21)
   `Presentation.atomizes_Omega` — `Ω(M)` atomizes `M`.
 * `crossSet_spawns`, `prop_3_20` — **Prop 3.20**: `□_R M` is the freest model of
   `Th₀⁺(M) ∪ R⁺`.
-* `crossSet_posTh_eq_crossList` — Defs 3.16 and 3.17 for a finite list.
+* `crossSet_posTh_eq_crossList` — Defs 3.16 and 3.17 for a finite list, both from `Ω(M)`.
 * **Cor 3.21**: `Omega_univ_eq`, `crossSet_univ_isFreest`, `zero_mem_crossSet_univ`,
   `cor_3_21_1_models`, `cor_3_21_1_freest`, `cor_3_21_1_unique` (`F_{C;T}(R)` is
   `spawned T (crossSet univ R)`), `cor_3_21_2`, `cor_3_21_2_iso` (for a finite `R`, Defs 3.16
-  and 3.17 give the same semilattice).
+  and 3.17 give the same semilattice; Def 3.16 from any set of atoms atomizing `M`).
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -329,7 +333,8 @@ theorem prop_3_20 {T : TermSet C} {A : Set (Atom C)} {R : Set (Duple C)}
 -/
 
 /-- For a finite list, the crossing of Def 3.17 has the positive theory of the crossing
-of Def 3.16: both are the freest model of `Th₀⁺(M) ∪ R⁺` (`prop_3_20`, `crossList_isFreest`). -/
+of Def 3.16 taken from `Ω(M)`: both are the freest model of `Th₀⁺(M) ∪ R⁺` (`prop_3_20`,
+`crossList_isFreest`). This is the case `A = Ω(M)` of `cor_3_21_2`. -/
 theorem crossSet_posTh_eq_crossList {T : TermSet C} {A : Set (Atom C)}
     {L : List (Duple C)} (hL : ∀ r ∈ L, IsDupleOf T r) :
     posTh T (crossSet (Omega T A) {d | d ∈ L}) =
@@ -420,14 +425,20 @@ theorem cor_3_21_1_unique {T : TermSet C} {R : Set (Duple C)}
 
 /-- **Cor 3.21 (2)** · `\label{corollary:freest_models}`: for a finite set `R` of duples of `M`,
 given by a list, "Definitions 3.16 and 3.17 give the same semilattice `□_R M`, the freest
-model of `Th₀⁺(M) ∪ R⁺`": the positive theories are equal. "Both are the freest model of
-`Th₀⁺(M) ∪ R⁺` with terms `T`, by Corollary 3.15 and Proposition 3.20 respectively". -/
+model of `Th₀⁺(M) ∪ R⁺`": the positive theories are equal. The crossing of Def 3.16 is taken
+from any set of atoms `A` that atomizes `M`, as that definition allows, and the crossing of
+Def 3.17 from `Ω(M)`. "Both are the freest model of `Th₀⁺(M) ∪ R⁺` with terms `T`, by
+Corollary 3.15 and Proposition 3.20 respectively". -/
 theorem cor_3_21_2 {T : TermSet C} {A : Set (Atom C)} {R : Set (Duple C)}
     {L : List (Duple C)} (hL : ∀ r ∈ L, IsDupleOf T r)
     (hRL : R = {d | d ∈ L}) :
-    posTh T (crossSet (Omega T A) R) = posTh T (crossList (Omega T A) L) := by
-  rw [hRL]
-  exact crossSet_posTh_eq_crossList hL
+    posTh T (crossSet (Omega T A) R) = posTh T (crossList A L) := by
+  subst hRL
+  have h1 := prop_3_20 (A := A) (R := {d : Duple C | d ∈ L})
+    (fun r hr => hL r hr)
+  have h2 := crossList_isFreest (A := A) hL
+  rw [Set.union_comm {d : Duple C | d ∈ L} (posTh T A)] at h2
+  exact h1.posTh_eq h2
 
 /-- **Cor 3.21 (2)** for the spawned semilattices (Prop 2.21): they are isomorphic by an
 interpretation-preserving isomorphism. -/
@@ -435,7 +446,7 @@ theorem cor_3_21_2_iso {T : TermSet C} {A : Set (Atom C)} {R : Set (Duple C)}
     {L : List (Duple C)} (hL : ∀ r ∈ L, IsDupleOf T r)
     (hRL : R = {d | d ∈ L}) :
     Presentation.InterpIso (spawned T (crossSet (Omega T A) R))
-      (spawned T (crossList (Omega T A) L)) := by
+      (spawned T (crossList A L)) := by
   refine interpIso_of_posTh_eq ?_ ?_
   · rw [spawned_T, spawned_T]
   · rw [spawned_posTh, spawned_posTh]

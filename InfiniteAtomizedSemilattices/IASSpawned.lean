@@ -25,8 +25,10 @@ Design choices:
 Choice: the inverse of a bijective homomorphism (`InterpIso.of_bijective`), and in
 `interpIso_of_posTh_eq` a term for each element (`FreerHom.ofSubsetFun`).
 -/
-import InfiniteAtomizedSemilattices.IASFreedom
-import InfiniteAtomizedSemilattices.IASCompatibleAtoms
+module
+
+public import InfiniteAtomizedSemilattices.IASFreedom
+public import InfiniteAtomizedSemilattices.IASCompatibleAtoms
 
 /-!
 # IASLean §2 — the spawned semilattice `M_A` (Prop 2.21)
@@ -45,6 +47,8 @@ import InfiniteAtomizedSemilattices.IASCompatibleAtoms
   bijection onto `M_A`.
 * `spawned_lo_iff` — in `M_A`, `φ < x` for `φ ∈ A` is `φ ∈ x`.
 -/
+
+@[expose] public section
 
 universe u v
 

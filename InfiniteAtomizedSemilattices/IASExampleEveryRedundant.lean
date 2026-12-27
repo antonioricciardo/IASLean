@@ -19,7 +19,9 @@ Design choices:
 * The complete semilattice spawned by `A` is `Mc13 := spawned (TermSet.all ℕ) A13`
   (Prop 2.21).
 -/
-import InfiniteAtomizedSemilattices.IASClassification
+module
+
+public import InfiniteAtomizedSemilattices.IASClassification
 
 /-!
 # IASLean §4 — Example 4.13: an atomization made of redundant atoms
@@ -37,6 +39,8 @@ import InfiniteAtomizedSemilattices.IASClassification
   remark after Prop 4.5.
 * `chain13`, `ex_4_13_single_weaklyRedundant` — the remark after Prop 4.29.
 -/
+
+@[expose] public section
 
 namespace IASExamples
 
@@ -86,7 +90,7 @@ theorem res_split (i j : ℕ) (hj : j < 2 ^ i) :
   have h2 : (0 : ℕ) < 2 := by decide
   have hpos : 0 < 2 ^ (i + 1) := pow_pos h2 (i + 1)
   ext k
-  simp only [Set.mem_setOf_eq, Set.mem_union]
+  simp only [Set.mem_ofPred_eq, Set.mem_union]
   constructor
   · intro hk
     -- reduce mod 2^{i+1} first: (k % 2^{i+1}) % 2ⁱ = k % 2ⁱ = j
@@ -130,10 +134,10 @@ theorem ex_4_13_atomizes_freest :
     -- φ_{i,c} fires on r.1 (via c) but not on r.2
     have hfireX : (resAtom i c hci).loSet r.1 :=
       (Atom.loSet_iff_exists _ _).mpr
-        ⟨c, hc, by rw [resAtom_Uc, Set.mem_setOf_eq]; exact Nat.mod_eq_of_lt hci⟩
+        ⟨c, hc, by rw [resAtom_Uc, Set.mem_ofPred_eq]; exact Nat.mod_eq_of_lt hci⟩
     obtain ⟨y, hyY, hy2⟩ :=
       (Atom.loSet_iff_exists _ _).mp (hr.2 _ (resAtom_mem_A13 i c hci) hfireX)
-    rw [resAtom_Uc, Set.mem_setOf_eq] at hy2               -- hy2 : y % 2ⁱ = c
+    rw [resAtom_Uc, Set.mem_ofPred_eq] at hy2               -- hy2 : y % 2ⁱ = c
     have hyc : y = c := by rw [← Nat.mod_eq_of_lt (hyi y hyY)]; exact hy2
     rw [hyc] at hyY
     exact hcr hyY
@@ -176,14 +180,14 @@ theorem ex_4_13_redundant (φ : Atom ℕ) (hφ : φ ∈ A13) :
   have haφ : resAtom (i + 1) j hj1 ≠ φ := by
     intro he
     have hjmem : (j + 2 ^ i) ∈ φ.Uc := by
-      rw [hUc, Set.mem_setOf_eq, Nat.add_mod_right, Nat.mod_eq_of_lt hj]
-    rw [← he, resAtom_Uc, Set.mem_setOf_eq, Nat.mod_eq_of_lt hj2] at hjmem
+      rw [hUc, Set.mem_ofPred_eq, Nat.add_mod_right, Nat.mod_eq_of_lt hj]
+    rw [← he, resAtom_Uc, Set.mem_ofPred_eq, Nat.mod_eq_of_lt hj2] at hjmem
     omega
   have hbφ : resAtom (i + 1) (j + 2 ^ i) hj2 ≠ φ := by
     intro he
     have hjmem : j ∈ φ.Uc := by
-      rw [hUc, Set.mem_setOf_eq, Nat.mod_eq_of_lt hj]
-    rw [← he, resAtom_Uc, Set.mem_setOf_eq, Nat.mod_eq_of_lt hj1] at hjmem
+      rw [hUc, Set.mem_ofPred_eq, Nat.mod_eq_of_lt hj]
+    rw [← he, resAtom_Uc, Set.mem_ofPred_eq, Nat.mod_eq_of_lt hj1] at hjmem
     omega
   refine ⟨{resAtom (i + 1) j hj1, resAtom (i + 1) (j + 2 ^ i) hj2}, ?_, ?_⟩
   · -- {a, b} ⊆ Ω(M) \ {φ}
@@ -257,14 +261,14 @@ theorem reducible_of_mem_A13 {W : Set (Atom ℕ)} (hW : A13 ⊆ W) (φ : Atom �
   have haφ : resAtom (i + 1) j hj1 ≠ φ := by
     intro he
     have hjmem : (j + 2 ^ i) ∈ φ.Uc := by
-      rw [hUc, Set.mem_setOf_eq, Nat.add_mod_right, Nat.mod_eq_of_lt hj]
-    rw [← he, resAtom_Uc, Set.mem_setOf_eq, Nat.mod_eq_of_lt hj2] at hjmem
+      rw [hUc, Set.mem_ofPred_eq, Nat.add_mod_right, Nat.mod_eq_of_lt hj]
+    rw [← he, resAtom_Uc, Set.mem_ofPred_eq, Nat.mod_eq_of_lt hj2] at hjmem
     omega
   have hbφ : resAtom (i + 1) (j + 2 ^ i) hj2 ≠ φ := by
     intro he
     have hjmem : j ∈ φ.Uc := by
-      rw [hUc, Set.mem_setOf_eq, Nat.mod_eq_of_lt hj]
-    rw [← he, resAtom_Uc, Set.mem_setOf_eq, Nat.mod_eq_of_lt hj1] at hjmem
+      rw [hUc, Set.mem_ofPred_eq, Nat.mod_eq_of_lt hj]
+    rw [← he, resAtom_Uc, Set.mem_ofPred_eq, Nat.mod_eq_of_lt hj1] at hjmem
     omega
   refine ⟨{resAtom (i + 1) j hj1, resAtom (i + 1) (j + 2 ^ i) hj2}, ?_, ?_⟩
   · intro ψ hψ
@@ -365,10 +369,10 @@ theorem ex_4_13_duple_pos_Mc : (({0}, {i : ℕ | 0 < i}) : Duple ℕ) ∈ Mc13.p
   obtain ⟨i, j, hj, hUc⟩ := hφ
   obtain ⟨c, hc0, hcφ⟩ := hlo
   have hc : c = 0 := Set.mem_singleton_iff.mp hc0
-  rw [hc, hUc, Set.mem_setOf_eq, Nat.zero_mod] at hcφ
+  rw [hc, hUc, Set.mem_ofPred_eq, Nat.zero_mod] at hcφ
   -- hcφ : 0 = j
   refine ⟨2 ^ i, pow_pos (show (0 : ℕ) < 2 by decide) i, ?_⟩
-  rw [hUc, Set.mem_setOf_eq, Nat.mod_self]
+  rw [hUc, Set.mem_ofPred_eq, Nat.mod_self]
   exact hcφ
 
 /-- **Ex 4.13**: "this model is not the freest complete semilattice over `C`": that duple is

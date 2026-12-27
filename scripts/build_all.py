@@ -24,7 +24,7 @@ LIB_NAME = "InfiniteAtomizedSemilattices"
 LIB = ROOT / LIB_NAME
 SCRIPTS = ROOT / "scripts"
 ROOT_MODULE = ROOT / f"{LIB_NAME}.lean"
-IMPORT_RE = re.compile(rf"^\s*import\s+{LIB_NAME}\.(\w+)\s*$")
+IMPORT_RE = re.compile(rf"^\s*(?:public\s+)?import\s+{LIB_NAME}\.(\w+)\s*$")
 
 
 def modules_in_root_order():

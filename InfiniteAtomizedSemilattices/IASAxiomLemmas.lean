@@ -24,7 +24,9 @@ Design choices:
 * Parts (2)–(5) are about an atomization (`Atomizes P A`) and the relation `φ < x` of the
   presented semilattice.
 -/
-import InfiniteAtomizedSemilattices.IASPresentation
+module
+
+public import InfiniteAtomizedSemilattices.IASPresentation
 
 /-!
 # IASLean §2 — Prop 2.13 and Prop 2.14
@@ -57,6 +59,8 @@ set `atoms`:
 Also `La_iUnion`, and for two elements `Atomizes.lo_sup`, `Atomizes.La_sup`,
 `Atomizes.eq_iff_La_eq`.
 -/
+
+@[expose] public section
 
 universe u v
 

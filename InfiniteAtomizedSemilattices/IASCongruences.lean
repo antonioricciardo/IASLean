@@ -23,8 +23,10 @@ Design choices:
 * Inside `namespace Presentation` the carrier-free `posTh`, `negTh` and `Omega` are written
   `_root_.posTh` etc., since presentations have fields with the same names.
 -/
-import InfiniteAtomizedSemilattices.IASSupCongruence
-import InfiniteAtomizedSemilattices.IASCrossingSets
+module
+
+public import InfiniteAtomizedSemilattices.IASSupCongruence
+public import InfiniteAtomizedSemilattices.IASCrossingSets
 
 /-!
 # IASLean §3 — Def 3.23, `θ_R`, `h_R` and its kernel
@@ -44,6 +46,8 @@ import InfiniteAtomizedSemilattices.IASCrossingSets
 * `Presentation.crossHom` (`h_R`) with `crossHom_nu`, `crossHom_unique`, `crossHom_ker`,
   `thetaR_le_ker_hR`.
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -454,7 +458,7 @@ theorem kerCongruence_quot_posTh (h : Atomizes P A) {W : Set (Atom C)}
   ext d
   constructor
   · rintro ⟨h1, h2, hle⟩
-    simp only [Presentation.quot_nu] at hle
+    -- by `Presentation.quot_nu`, `hle` is `θ.proj (P.nu _) ≤ θ.proj (P.nu _)`
     have hrel := (SupCongruence.proj_le _).mp hle
     exact (P.kerCongruence_rel_sup_iff h hW ⟨d.1, h1⟩ ⟨d.2, h2⟩).mp hrel
   · intro hd

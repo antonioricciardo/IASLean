@@ -36,12 +36,16 @@ Design choices:
 
 Only IASBirkhoffFrinkLattice depends on this file. No choice is used in it.
 -/
-import InfiniteAtomizedSemilattices.IASBirkhoffFrink
-import InfiniteAtomizedSemilattices.IASLimitAtoms
+module
+
+public import InfiniteAtomizedSemilattices.IASBirkhoffFrink
+public import InfiniteAtomizedSemilattices.IASLimitAtoms
 
 /-!
 # IASLean §4 — Rem 4.32: atoms and closed sets of constants
 -/
+
+@[expose] public section
 
 universe u v
 

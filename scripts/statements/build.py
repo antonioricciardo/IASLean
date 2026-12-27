@@ -231,7 +231,7 @@ REFERENCE = re.compile(
     r'((?:\d\.\d+)(?:(?:\s*\(\w+\))?(?:,\s*|\s+and\s+|–|\s*-\s*)\d\.\d+)*)')
 LEAN_NAME = re.compile(r"[A-Za-z_\u0370-\u03ff][\w.'\u2080-\u2089\u0370-\u03ff]*")
 FILE_SUFFIXES = ('.lean', '.md', '.py', '.cmd', '.tex', '.zip', '.pdf', '.log', '.toml',
-                 '.json', '.cff', '.yml')
+                 '.json', '.cff', '.yml', '.yaml')
 
 
 def looks_like_lean_name(tok):

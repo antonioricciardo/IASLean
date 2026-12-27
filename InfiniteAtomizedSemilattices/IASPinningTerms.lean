@@ -31,7 +31,9 @@ Choice: none. In `removable_iff_reducible_of_fullPinMem` the paper's atoms `ψ_c
 Thm 4.3) are replaced by the set `{ψ ∈ A | ψ ≠ φ ∧ Uᶜ(ψ) ⊆ Uᶜ(φ)}`; likewise in
 `prop_4_5_theory`.
 -/
-import InfiniteAtomizedSemilattices.IASAtomJoin
+module
+
+public import InfiniteAtomizedSemilattices.IASAtomJoin
 
 /-!
 # IASLean §4 — unions of atoms and the pinning term
@@ -48,6 +50,8 @@ import InfiniteAtomizedSemilattices.IASAtomJoin
 * `RemovabilityCriterion`, `posTh_diff_insert_iff_criterion`, `spawns_diff_of_criterion` —
   the first condition of **Thm 4.6** and the two parts of its proof.
 -/
+
+@[expose] public section
 
 universe u
 

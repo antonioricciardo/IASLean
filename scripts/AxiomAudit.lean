@@ -1,4 +1,42 @@
-import InfiniteAtomizedSemilattices
+module
+
+import all InfiniteAtomizedSemilattices.IASBasic
+import all InfiniteAtomizedSemilattices.IASAtoms
+import all InfiniteAtomizedSemilattices.IASDuples
+import all InfiniteAtomizedSemilattices.IASTheories
+import all InfiniteAtomizedSemilattices.IASPresentation
+import all InfiniteAtomizedSemilattices.IASAxiomLemmas
+import all InfiniteAtomizedSemilattices.IASCompatibleAtoms
+import all InfiniteAtomizedSemilattices.IASTermsMonotone
+import all InfiniteAtomizedSemilattices.IASInterpHom
+import all InfiniteAtomizedSemilattices.IASAtomJoin
+import all InfiniteAtomizedSemilattices.IASFreedom
+import all InfiniteAtomizedSemilattices.IASSpawned
+import all InfiniteAtomizedSemilattices.IASSubdirect
+import all InfiniteAtomizedSemilattices.IASFullCrossing
+import all InfiniteAtomizedSemilattices.IASCrossingSets
+import all InfiniteAtomizedSemilattices.IASSupCongruence
+import all InfiniteAtomizedSemilattices.IASCongruences
+import all InfiniteAtomizedSemilattices.IASAlignment
+import all InfiniteAtomizedSemilattices.IASExampleChain
+import all InfiniteAtomizedSemilattices.IASPinningTerms
+import all InfiniteAtomizedSemilattices.IASRedundancy
+import all InfiniteAtomizedSemilattices.IASRemovability
+import all InfiniteAtomizedSemilattices.IASPinned
+import all InfiniteAtomizedSemilattices.IASChainCondition
+import all InfiniteAtomizedSemilattices.IASBirkhoffFrink
+import all InfiniteAtomizedSemilattices.IASAtomCardinality
+import all InfiniteAtomizedSemilattices.IASCompletions
+import all InfiniteAtomizedSemilattices.IASLimitAtoms
+import all InfiniteAtomizedSemilattices.IASClassification
+import all InfiniteAtomizedSemilattices.IASFreestCompletion
+import all InfiniteAtomizedSemilattices.IASExampleEveryRedundant
+import all InfiniteAtomizedSemilattices.IASExamplesCompletionChain
+import all InfiniteAtomizedSemilattices.IASExampleInfiniteChain
+import all InfiniteAtomizedSemilattices.IASMathlibCompletelyIrreducible
+import all InfiniteAtomizedSemilattices.IASMathlibFinitaryClosure
+import all InfiniteAtomizedSemilattices.IASBirkhoffFrinkAtoms
+import all InfiniteAtomizedSemilattices.IASBirkhoffFrinkLattice
 /-! # Axiom audit
 
 Part 1 is one `#print axioms` for every declaration of the library, module by module in the
@@ -1173,7 +1211,7 @@ open Lean in
   let mut count : Nat := 0
   let mut used : List Name := []
   let mut bad : List (Name × List Name) := []
-  for (n, _) in env.constants.map₁.toList do
+  for n in env.constants.fold (fun acc n _ => n :: acc) ([] : List Name) do
     if let some idx := env.getModuleIdxFor? n then
       if (mods[idx.toNat]!).getRoot == `InfiniteAtomizedSemilattices then
         count := count + 1

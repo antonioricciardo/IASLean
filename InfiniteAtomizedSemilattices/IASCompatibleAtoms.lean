@@ -21,7 +21,9 @@ Design choices:
   regards `M` as atomized by `Ω(M)`, "which atomizes every semilattice, Theorem 3.19"; that
   theorem is proved later (IASCrossingSets), and any atomization serves.
 -/
-import InfiniteAtomizedSemilattices.IASPresentation
+module
+
+public import InfiniteAtomizedSemilattices.IASPresentation
 
 /-!
 # IASLean §2 — compatible atoms and the freest semilattices (Props 2.17 – 2.20)
@@ -55,6 +57,8 @@ import InfiniteAtomizedSemilattices.IASPresentation
   the upper constant segments of its atoms cover `C`;
 * `atomizes_iff_as3_and_cover` — the reduced form of Def 2.10 with (AS6) in that form.
 -/
+
+@[expose] public section
 
 universe u v w
 

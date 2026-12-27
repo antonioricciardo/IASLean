@@ -29,3 +29,41 @@ jobs:
         run: |
           python3 scripts/gen_axiom_audit.py --check
           python3 scripts/statements/build.py --check
+
+  # The checks of a Palomar submission (palomar-registry.org): the source rules, the
+  # Challenge compared with the library by `lake comparator`, the generated files in step.
+  palomar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Source rules and metadata (no Lean needed)
+        run: |
+          python3 -m pip install --quiet pyyaml
+          # --allow-draft: the metadata may still carry its `draft` line; before
+          # submitting, scripts/palomar/precheck.py is run without the option
+          python3 scripts/palomar/precheck.py --allow-draft
+
+      - name: Install elan (the Lean toolchain manager)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download the compiled Mathlib
+        run: lake exe cache get
+
+      - name: Install bubblewrap, the sandbox of lake comparator
+        # Ubuntu 24.04 restricts unprivileged user namespaces, which bwrap needs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: lake comparator (Lean kernel, NanoDa, con-ron)
+        run: python3 scripts/palomar/run_comparator.py
+
+      - name: Challenge, Solution and comparator.json agree with the sources
+        run: |
+          lake build
+          python3 scripts/palomar/gen_challenge.py --check

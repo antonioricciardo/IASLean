@@ -14,10 +14,12 @@ compactly generated, so is the lattice of closed elements — "the closed sets o
 property of finite character form an algebraic lattice".  None of this is in the version of
 Mathlib this library uses.  The file is used for Rem 4.32 (IASBirkhoffFrinkLattice).
 -/
-import Mathlib.Order.Closure
-import Mathlib.Order.CompactlyGenerated.Basic
-import Mathlib.Order.GaloisConnection.Basic
-import Mathlib.Data.Set.Finite.Lattice
+module
+
+public import Mathlib.Order.Closure
+public import Mathlib.Order.CompactlyGenerated.Basic
+public import Mathlib.Order.GaloisConnection.Basic
+public import Mathlib.Data.Set.Finite.Lattice
 
 /-!
 # Finitary closure operators
@@ -53,6 +55,8 @@ holds as soon as the closure of a set is the union of the closures of its finite
 
 closure operator, finitary, algebraic closure operator, algebraic lattice, compactly generated
 -/
+
+@[expose] public section
 
 variable {α : Type*}
 
@@ -183,7 +187,7 @@ lattice form a compactly generated complete lattice. -/
 theorem IsFinitary.isCompactlyGenerated_closeds [IsCompactlyGenerated α] (hc : c.IsFinitary) :
     IsCompactlyGenerated c.Closeds := by
   refine ⟨fun x => ⟨c.toCloseds '' {k : α | IsCompactElement k ∧ k ≤ (x : α)}, ?_,
-    sSup_toCloseds_compact_le_eq c x⟩⟩
+    isLUB_iff_sSup_eq.mpr (sSup_toCloseds_compact_le_eq c x)⟩⟩
   rintro _ ⟨k, hk, rfl⟩
   exact hc.isCompactElement_toCloseds hk.1
 
@@ -228,7 +232,7 @@ theorem Set.isCompactElement_singleton {X : Type*} (x : X) :
 /-- The lattice of sets is compactly generated (by the singletons).  On Mathlib master this is
 an instance of `IsAtomistic → IsCompactlyGenerated`; stated as a theorem, not an instance. -/
 theorem Set.isCompactlyGenerated (X : Type*) : IsCompactlyGenerated (Set X) := by
-  refine ⟨fun s => ⟨(fun x : X => ({x} : Set X)) '' s, ?_, ?_⟩⟩
+  refine ⟨fun s => ⟨(fun x : X => ({x} : Set X)) '' s, ?_, isLUB_iff_sSup_eq.mpr ?_⟩⟩
   · rintro _ ⟨x, -, rfl⟩
     exact Set.isCompactElement_singleton x
   · ext y

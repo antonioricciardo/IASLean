@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 r"""Write the data of a release into the files that show it. For the maintainer.
 
-The data live in one place, scripts\release_info.json: name, version, date, DOI, repository,
-the arXiv version of the paper, the copyright holder. This program copies them to
+The data live in one place, scripts\release_info.json: name, version, date, the DOI of the
+version and the DOI of all versions, repository, the arXiv version of the paper, the
+copyright holder. This program copies them to
 
     README.md         the three blocks between <!-- ...:begin --> and <!-- ...:end -->
     CITATION.cff      written whole
@@ -15,9 +16,12 @@ the arXiv version of the paper, the copyright holder. This program copies them t
     python scripts\stamp_release.py --check                     change nothing; say what is
                                                                 missing or out of step
 
-Other options: --repo URL, --arxiv-version v3, --version 3.0.0. An empty value clears a field,
-as in --repo "". The copyright block changes the Lean files, so the library has to be built
-again afterwards (scripts\build_all.cmd); the other changes do not touch the library.
+Other options: --repo URL, --arxiv-version v4, --version 4.0.0, --all-versions-doi DOI. An
+empty value clears a field, as in --repo "". --doi is the DOI of this version, which Zenodo
+reserves when the new version of the record is started; the DOI of all versions stays the
+same from one release to the next. The copyright block changes the Lean files, so the
+library has to be built again afterwards (scripts\build_all.cmd); the other changes do not
+touch the library.
 Python 3.7 or later.
 """
 import datetime
@@ -32,7 +36,7 @@ LIB_NAME = "InfiniteAtomizedSemilattices"
 REQUIRED = ["version", "date_released", "doi", "copyright_holder", "paper_arxiv_version"]
 OPTIONS = {"--holder": "copyright_holder", "--doi": "doi", "--date": "date_released",
            "--repo": "repository", "--arxiv-version": "paper_arxiv_version",
-           "--version": "version"}
+           "--version": "version", "--all-versions-doi": "doi_all_versions"}
 PAPER_AUTHORS = [("Fernando", "Martin-Maroto"), ("Antonio", "Ricciardo"), ("David", "Méndez"),
                  ("Gonzalo", "G. de Polavieja")]
 PAPER_TITLE = "Infinite Atomized Semilattices"
@@ -75,6 +79,9 @@ def release_block(info):
         lines.append("DOI of this version: [%s](https://doi.org/%s)." % (info["doi"], info["doi"]))
     else:
         lines.append("DOI of this version: not assigned yet.")
+    if info.get("doi_all_versions"):
+        lines.append("DOI of all versions, the one the paper cites: [%s](https://doi.org/%s)."
+                     % (info["doi_all_versions"], info["doi_all_versions"]))
     if info["repository"]:
         lines.append("Repository: <%s>." % info["repository"])
     return "\n".join(lines)
@@ -104,8 +111,12 @@ def citation_block(info):
         out[-1] = out[-1].rstrip(",")
     out += ["}",
             "```",
-            "",
-            "The paper: F. Martin-Maroto, A. Ricciardo, D. Méndez, G. G. de Polavieja,",
+            ""]
+    if info.get("doi_all_versions"):
+        out += ["To cite the library without a version, use the DOI of all versions,",
+                "<https://doi.org/%s>, which leads to the latest one." % info["doi_all_versions"],
+                ""]
+    out += ["The paper: F. Martin-Maroto, A. Ricciardo, D. Méndez, G. G. de Polavieja,",
             "*%s*, %s." % (PAPER_TITLE, arxiv(info))]
     return "\n".join(out)
 
@@ -150,6 +161,11 @@ def citation_cff(info):
         out.append("date-released: " + quoted(info["date_released"]))
     if info["doi"]:
         out.append("doi: " + quoted(info["doi"]))
+    if info.get("doi_all_versions"):
+        out += ["identifiers:",
+                "  - type: doi",
+                "    value: " + quoted(info["doi_all_versions"]),
+                "    description: " + quoted("All versions of %s" % info["name"])]
     out.append("license: Apache-2.0")
     if info["repository"]:
         out.append("repository-code: " + quoted(info["repository"]))
@@ -242,7 +258,7 @@ def main(argv):
                 value = datetime.date.today().isoformat()
             if a == "--date" and value and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
                 raise SystemExit("--date: write the date as 2026-12-31, or `today`")
-            if a == "--doi":
+            if a in ("--doi", "--all-versions-doi"):
                 value = re.sub(r"^https?://(dx\.)?doi\.org/", "", value)
             if info.get(OPTIONS[a]) != value:
                 info[OPTIONS[a]] = value

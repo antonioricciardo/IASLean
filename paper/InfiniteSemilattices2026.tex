@@ -1,3 +1,6 @@
+% v4 CANDIDATE (2026-12-23). The arXiv v3 source with five insertions and nothing removed:
+% two packages in the preamble (longtable, alltt), one paragraph at the end of Section 1,
+% Section 5, Appendix A, and three bibliography entries (IASLean, Mathlib20, MouUll21).
 \documentclass[a4paper]{amsart}
 
 \usepackage[utf8]{inputenc}
@@ -7,6 +10,8 @@
 \usepackage[nobysame]{amsrefs}
 \usepackage{tikz}
 \usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{alltt}
 
 % \usepackage{titling} 
 % \usepackage{authblk}
@@ -66,7 +71,7 @@
 
 
 \begin{abstract}
-Atomized semilattices are subdirect product representations that facilitate the construction and manipulation of semilattices in practical contexts. This paper develops a careful axiomatization of atomized semilattices that extends to the infinite setting. We extend the Full Crossing operator, which yields the quotient via principal congruences, to infinite structures, and prove that every semilattice admits an atomization. The notions of atom redundancy are generalized to the infinite case, revealing a divergence between redundancy and weak redundancy that is absent in finite models. We also show that every semilattice has a freest completion, atomized by all the atoms compatible with the semilattice, and that every finitely generated semilattice admits an atomization consisting exclusively of non-redundant atoms.
+Atomized semilattices are subdirect product representations that facilitate the construction and manipulation of semilattices in practical contexts. This paper develops a careful axiomatization of atomized semilattices that extends to the infinite setting. We extend the Full Crossing operator, which yields the quotient via principal congruences, to infinite structures, and prove that every semilattice admits an atomization. The notions of atom redundancy are generalized to the infinite case, revealing a divergence between redundancy and weak redundancy that is absent in finite models. We also show that every semilattice has a freest completion, atomized by all the atoms compatible with the semilattice, and that every finitely generated semilattice admits an atomization consisting exclusively of non-redundant atoms. The definitions and results have been formalized in the Lean proof assistant.
 \end{abstract}
 
 \date{\today}
@@ -76,7 +81,7 @@ Atomized semilattices are subdirect product representations that facilitate the 
 
 \section{Introduction}
 
-In \cite{MarPol18}, the authors introduce Algebraic Machine Learning, a novel approach to learning from data by embedding data and rules and extracting rules from the data in an algebra, using the language of Universal Algebra, \cite{BurSan81}, and Model Theory, \cite{Mar02}.\footnote{A later account of Algebraic Machine Learning, which describes learning as computing subsets of a subdirect decomposition, appeared after the first version of this paper was written, \cite{MarAbdMenPol26}.} In particular, the algebras of choice are (join) semilattices. These structures are used due to them being simple enough that they are easy to work with, yet powerful enough that information of different kinds can be encoded in them using semantic embeddings, that is, embeddings that assume a decoder with no knowledge beyond the rules of the algebra, \cite{MarPol22}.
+In \cite{MarPol18}, the authors introduce Algebraic Machine Learning, a novel approach to learning from data by embedding data and rules and extracting rules from the data in an algebra, using the language of Universal Algebra, \cite{BurSan81}, and Model Theory, \cite{Mar02}.\footnote{Algebraic Machine Learning is described as computing subsets of a subdirect decomposition in \cite{MarAbdMenPol26}.} In particular, the algebras of choice are (join) semilattices. These structures are used due to them being simple enough that they are easy to work with, yet powerful enough that information of different kinds can be encoded in them using semantic embeddings, that is, embeddings that assume a decoder with no knowledge beyond the rules of the algebra, \cite{MarPol22}.
 
 One key challenge on using these ideas lies on how to efficiently and effectively modify the algebras at work as to encode the logical rules and data that we are working with. For that purpose, the theory of atomized semilattices was developed, \cite{MarPol21}. Like in the case of Boolean algebras, \cite{Sto36}, and distributive lattices, \cite{Sto38}, we show that elements in a semilattice can be represented with sets that can be used to perform various computations. This is achieved using \emph{atomizations}.
 
@@ -86,9 +91,11 @@ This theory is introduced in \cite{MarPol21} in the context of finite semilattic
 
 In Section \ref{section:preliminaries} we introduce the axiomatization of (possibly infinite) atomized semilattices (Definition \ref{definition:atomized_semilattice}) and show that it is still sound in the infinite setting. We assume that elements on a semilattice are generated as joins of a generating subset, which we call constants, and discuss how we keep track of them across algebras of terms (Definition \ref{definition:admissible_terms}), and how our axioms allow us to identify atoms across every model generated by the same constants. At the end of section \ref{section:preliminaries} we discuss the correspondence between atomizations of a semilattice and subdirect product decompositions into two-element semilattices whose factor maps preserve the joins named by the terms (Theorem \ref{theorem:subdirect}).
 
-In Section \ref{section:full_crossing} we introduce the concept of relative freedom of models (Definition \ref{definition:freer_or_as_free}) together with the full crossing operation (Definitions \ref{definition:full_crossing} and \ref{definition:full_crossing_infinite}).\footnote{In later work we found that full crossing has a counterpart law in the lattice of congruences of a semilattice: the pairwise distributive law for maximal congruences, which is equivalent to crossing a single duple, \cite{MarRicPol26}*{Theorem 4.2 and Remark 4.5}.} We show that the full crossing of a duple in a model, which only requires performing set-theoretical operations on the atoms of the starting model, allows us to obtain the freest model that satisfies the crossed duple together with the positive theory of the starting model (Theorem \ref{theorem:full_crossing_freest} and Proposition \ref{proposition:full_crossing_freest}). As a consequence, the full crossing of a duple is equivalent to enforcing a principal congruence, and that of a finite set of duples to enforcing the congruence they generate, while for an infinite set of duples the enforced congruence may be larger (Theorem \ref{theorem:congruences}). Along the way, we also show that every semilattice admits an atomization and how they can be built (Theorem \ref{theorem:every_semilattice_atomizable}).
+In Section \ref{section:full_crossing} we introduce the concept of relative freedom of models (Definition \ref{definition:freer_or_as_free}) together with the full crossing operation (Definitions \ref{definition:full_crossing} and \ref{definition:full_crossing_infinite}).\footnote{Full crossing has a counterpart law in the lattice of congruences of a semilattice: the pairwise distributive law for maximal congruences, which is equivalent to crossing a single duple, \cite{MarRicPol26}*{Theorem 4.2 and Remark 4.5}.} We show that the full crossing of a duple in a model, which only requires performing set-theoretical operations on the atoms of the starting model, allows us to obtain the freest model that satisfies the crossed duple together with the positive theory of the starting model (Theorem \ref{theorem:full_crossing_freest} and Proposition \ref{proposition:full_crossing_freest}). As a consequence, the full crossing of a duple is equivalent to enforcing a principal congruence, and that of a finite set of duples to enforcing the congruence they generate, while for an infinite set of duples the enforced congruence may be larger (Theorem \ref{theorem:congruences}). Along the way, we also show that every semilattice admits an atomization and how they can be built (Theorem \ref{theorem:every_semilattice_atomizable}).
 
 Finally, in Section \ref{section:atom_redundancy} we study atom redundancy. Unlike in the finite case, we will require two different notions of redundancy: redundancy and weak redundancy (Definition \ref{definition:redundancy}). In the case of complete semilattices with every non-empty set of constants as a term (which includes semilattices over a finite set of constants), and in the case of semilattices with no infinite strictly ascending chain of terms (Corollary \ref{corollary:ascending_chain_least_atomization}), they are equivalent concepts, but not in the general case. Nonetheless, we are able to show that in the finitely generated case, semilattices admit atomizations consisting exclusively of non-redundant atoms (Theorem \ref{theorem:finitely_generated_join_redundant} and Proposition \ref{proposition:completion_finitely_generated_NR} for an infinite set of constants, and \cite{MarPol21} for a finite one). This result can also be derived from the theorem of Birkhoff and Frink on algebraic lattices, \cite{BirFri48} (Remark \ref{remark:Birkhoff_Frink}). We also show that the atoms common to all atomizations are the non-weakly-redundant ones (Corollary \ref{corollary:every_atomization_contains_non-weekly_redundant}), and that every semilattice has a freest completion, atomized by all the atoms compatible with it (Theorem \ref{theorem:freest_completion}).
+
+The definitions and results of Sections \ref{section:preliminaries}--\ref{section:atom_redundancy} have been formalized in the Lean proof assistant; Section \ref{section:lean} describes the formalization, and Appendix \ref{appendix:lean} lists the formal counterpart of every numbered item.
 
 \section{Preliminaries}\label{section:preliminaries}
 
@@ -1142,6 +1149,160 @@ We can also prove the following result.
     As a consequence of Proposition \ref{proposition:atom_classification_finitely_generated} (1), a non-redundant cofinite atom is non-weakly-redundant. The result is then a consequence of Corollary \ref{corollary:every_atomization_contains_non-weekly_redundant}.
 \end{proof}
 
+\section{Formalization in Lean}\label{section:lean}
+
+Sections \ref{section:preliminaries}, \ref{section:full_crossing} and \ref{section:atom_redundancy} have been formalized in the proof assistant Lean~4, \cite{MouUll21}, on top of its mathematical library Mathlib, \cite{Mathlib20}. The formalization, \cite{IASLean}, states each of the 87 numbered definitions, remarks, lemmas, propositions, theorems, corollaries and examples of these sections under its number, and proves every claim among them. It also covers the claims made in the text about the ascending chain $c_0<c_1<\cdots<c_\infty$, and it proves the two results of \cite{BirFri48} used in Remark \ref{remark:Birkhoff_Frink}, which are not available in the version of Mathlib used. No proof is left incomplete, and Lean reports that the whole development depends only on the three axioms that are standard in Mathlib: propositional extensionality, quotient soundness and the axiom of choice. Appendix \ref{appendix:lean} gives the details and lists the formal counterpart of every numbered item.
+
+A proof assistant guarantees that every formal statement follows from the formal definitions, but not that the formal statements say what the paper says. For this reason the formalization includes a document that places each Lean statement next to the statement of this paper it corresponds to, with a reading of the former in words and a note on every difference between the two. The main difference is one of representation. Since an atom is determined by its upper constant segment, \eqref{axiom:AS5}, an atom over $C$ is formalized as a non-empty subset of $C$, with $\phi<t$ read as in Definition \ref{definition:atom_from_ucs}. Then \eqref{axiom:AS1}, \eqref{axiom:AS2}, \eqref{axiom:AS4} and \eqref{axiom:AS5} hold by construction, and a set of atoms atomizes $M$ when it satisfies \eqref{axiom:AS3} and \eqref{axiom:AS6}; the equivalence of this with Definition \ref{definition:atomized_semilattice} is itself proved. Likewise, full crossing is formalized as an operation on sets of atoms, and the semilattice it produces is recovered through Proposition \ref{proposition:spawned}.
+
+The formalization was written by the second author with the assistance of the language model Claude (Anthropic) for the Lean and Mathlib engineering, and each formal statement was compared with the text by the second author.
+
+\appendix
+\section{The Lean formalization in detail}\label{appendix:lean}
+
+This appendix complements Section \ref{section:lean}. It states what the formalization \cite{IASLean} covers and how large it is, shows how some statements of this paper read in Lean, and lists the formal counterpart of every numbered item of Sections \ref{section:preliminaries}--\ref{section:atom_redundancy} in Table \ref{table:lean}.
+
+The library consists of 37 Lean files with about 15,000 lines and 1,060 declarations: 195 definitions, 205 theorems that state the numbered results, remarks and examples, and 660 auxiliary lemmas and instances. All 87 numbered items of Sections \ref{section:preliminaries}--\ref{section:atom_redundancy} are covered: 28 definitions, 3 remarks, 4 lemmas, 28 propositions, 8 theorems, 12 corollaries and 4 examples. Each claim of a remark or of an example is proved, an example being a concrete semilattice. The library also proves the sentences of the running text on which these items rely, the results that the proofs take from the literature, namely the properties of congruences and quotients of join-semilattices with the instances of the Homomorphism and Correspondence Theorems, \cite{BurSan81}, used in Section \ref{section:full_crossing}, and the two theorems of \cite{BirFri48} behind Remark \ref{remark:Birkhoff_Frink}, in their general form. Hence every proof is complete down to Mathlib. The formalization does not include the Introduction, which states no result, the results of \cite{MarPol21} quoted for comparison with the finite case, and some comments of the running text that no numbered item uses.
+
+The formalization was started on version 2 of this paper on the arXiv, and since version 3 the text incorporates what it found. In particular, version 2 stated the equality $\crossing_R M = M/\theta_R$ for every set $R$ of duples. The equality holds for a finite $R$, but it fails for the ascending chain and $R=\{(c_i,c_0)\colon i\in\mathbb{N}\}$, where $M/\theta_R$ has two elements and $\crossing_R M$ has one, as shown at the end of Section \ref{section:full_crossing}. Determining when it holds led to the $T$-aligned congruences: Definition \ref{definition:aligned}, Lemmas \ref{lemma:aligned} and \ref{lemma:principal_aligned}, the present statement of Theorem \ref{theorem:congruences} and Corollary \ref{corollary:compactness} are the result.
+
+In Lean, a semilattice $M$ over $C$ with terms $T$, Definition \ref{definition:admissible_terms}, is a single object \texttt{P~:~Presentation~C~M}, which carries $T$ as \texttt{P.T} and $\nu_M$ as \texttt{P.nu}; a term is an element of \texttt{Free~P.T}. An atom over $C$ is a non-empty set of constants. Definition \ref{definition:atomized_semilattice} then reads as follows, where \texttt{atOrder~A~X~Y} says that every atom of $A$ lower than the set of constants $X$ is lower than $Y$, in the sense of Definition \ref{definition:atom_from_ucs}, and \texttt{Spawns~T~A} that every term of $T$ has an atom of $A$ lower than it.
+
+{\footnotesize
+\begin{alltt}
+def Atom (C : Type u) : Type u := {\char123}A : Set C // A.Nonempty{\char125}
+
+structure Atomizes (P : Presentation C M) (A : Set (Atom C)) : Prop where
+  as3 : \(\forall\) t s : Free P.T, P.nu t \(\le\) P.nu s \(\leftrightarrow\) atOrder A t.constants s.constants
+  as6 : Spawns P.T A
+
+theorem atomizes_iff_exists_spelledAxioms (P : Presentation C M)
+    (A : Set (Atom C)) :
+    Atomizes P A \(\leftrightarrow\) \(\exists\) lo : Atom C \(\to\) M \(\to\) Prop, SpelledAxioms P A lo
+\end{alltt}}
+
+
+The fields \texttt{as3} and \texttt{as6} are \eqref{axiom:AS3}, written on terms, and \eqref{axiom:AS6}; the other four axioms hold by construction, as explained in Section \ref{section:lean}. The structure \texttt{SpelledAxioms} holds the axioms as Definition \ref{definition:atomized_semilattice} writes them, for a relation \texttt{lo} between atoms and elements of $M$, and the theorem is the equivalence of the two definitions.
+
+Of the 87 items, 56 read back as the sentence of the paper, 30 are \emph{encoded} like Definition \ref{definition:atomized_semilattice}, that is, they state the same content under a change of representation, and one, Corollary \ref{corollary:join_still_in_model}, is stated more generally. None is weaker than in the paper. Two more encodings recur. Many statements depend on $M$ only through $T$ and the atoms of an atomization $A$, and Section \ref{section:full_crossing} is formalized up to Corollary \ref{corollary:freest_models} for such a pair $(T, A)$, with no semilattice given: a full crossing is a set of atoms, and Proposition \ref{proposition:spawned} gives the semilattice back. And $F_{C;T}(R)$, the freest completion and $\crossing_R M$ are defined up to isomorphism, so that ``the semilattice atomized by $A$ is $F_{C;T}(R)$'' is a property of $A$, and an equality between semilattices is stated as equality of positive theories, as atomization by the same set of atoms, or as an interpretation-preserving isomorphism. For instance, $\crossing_R M = M/\theta$ means $\theta=\ker h_R$, and the first sentence of Theorem \ref{theorem:congruences} is the following, for \texttt{P} as above and a set of atoms \texttt{A}, where \texttt{P.Aligned} is $T$-alignment, \texttt{P.crossingCongruence~R} is $\theta_R$ and \texttt{P.crossHom~h~hR} is $h_R$.
+
+{\footnotesize
+\begin{alltt}
+theorem thm_3_26_hR (h : Atomizes P A) {\char123}R : Set (Duple C){\char125}
+    (hR : \(\forall\) r \(\in\) R, IsDupleOf P.T r) :
+    IsLeast {\char123}\(\theta\) : SupCongruence M | P.Aligned \(\theta\) \(\wedge\) P.crossingCongruence R \(\le\) \(\theta\){\char125}
+      (P.crossHom h hR).ker
+\end{alltt}}
+
+
+In Section \ref{section:atom_redundancy}, ``finitely generated'' and ``complete'' are hypotheses on $T$, as fixed at the beginning of that section, and not the two properties of $M$ defined at the beginning of Section \ref{section:preliminaries}. The difference matters: the chain of Example \ref{example:infinite_chain} is complete as a semilattice, and Theorem \ref{theorem:complete_semilattice_atom_join} is false for it when its terms are the finite ones. A hypothesis that a proof does not use is left out, or kept and marked as unused. Thus Theorem \ref{theorem:finitely_generated_join_redundant} is proved for every set of constants, finite or infinite: by transfinite recursion on the ordinals below the successor cardinal of $2^{|C|}$, as in the paper, and a second time from the theorems of Birkhoff and Frink, as indicated in Remark \ref{remark:Birkhoff_Frink}.
+
+{\footnotesize
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{@{}lp{0.52\textwidth}l@{}}
+\multicolumn{3}{@{}p{\textwidth}@{}}{\label{table:lean}\textsc{Table \thetable.} The 87 numbered items of Sections \ref{section:preliminaries}--\ref{section:atom_redundancy} in Lean: the main declarations that state each item, and the file of the first of them; \texttt{statementsMap.md} in \cite{IASLean} lists all. A numbered name is written without its namespace, and \texttt{\_x} stands for the name of the item followed by \texttt{\_x}: in the row of Theorem 2.22, \texttt{\_2} is \texttt{thm\_2\_22\_2}. Likewise \texttt{.x} repeats the namespace of the name before it. Items marked \(\ast\) are encoded, and the one marked \(\dagger\) is stated more generally. \emph{The chain} is the text of Sections \ref{section:preliminaries} and \ref{section:full_crossing} on the ascending chain.}\\
+\noalign{\medskip}\hline\noalign{\smallskip}
+Item & Lean declarations & File\\
+\noalign{\smallskip}\hline\noalign{\smallskip}
+\endfirsthead
+\hline\noalign{\smallskip}
+Item & Lean declarations & File\\
+\noalign{\smallskip}\hline\noalign{\smallskip}
+\endhead
+\noalign{\smallskip}\hline
+\endfoot
+Def.~2.1\(^{\ast}\) & \raggedright \texttt{Presentation.FinitelyGenerated}, \texttt{TermSet.IsFinitary} & \texttt{IASPresentation}\\
+Def.~2.2 & \raggedright \texttt{Presentation.Complete}, \texttt{TermSet.IsComplete} & \texttt{IASPresentation}\\
+Def.~2.3\(^{\ast}\) & \raggedright \texttt{TermSet.fin} & \texttt{IASBasic}\\
+Def.~2.4\(^{\ast}\) & \raggedright \texttt{TermSet.all} & \texttt{IASBasic}\\
+Def.~2.5 & \raggedright \texttt{TermSet}, \texttt{Free}, \texttt{Free.constants} & \texttt{IASBasic}\\
+Def.~2.6\(^{\ast}\) & \raggedright \texttt{Presentation}, \texttt{Presentation.constM} & \texttt{IASPresentation}\\
+Def.~2.7\(^{\ast}\) & \raggedright \texttt{IsDupleOver}, \texttt{IsDupleOf}, \texttt{IsFGDuple} & \texttt{IASDuples}\\
+Def.~2.8\(^{\ast}\) & \raggedright \texttt{InterpHom}, \texttt{InterpHom.map\_nu\_of\_subset} & \texttt{IASInterpHom}\\
+Def.~2.9 & \raggedright \texttt{InterpHom.IsCompletion}, \texttt{Presentation.HasCompletion} & \texttt{IASInterpHom}\\
+Def.~2.10\(^{\ast}\) & \raggedright \texttt{SpelledAxioms}, \texttt{Atomizes} & \texttt{IASPresentation}\\
+Rem.~2.11 & \raggedright \texttt{Free.le\_iff\_constants\_subset} & \texttt{IASBasic}\\
+Rem.~2.12 & \raggedright \texttt{AxAS4f}, \texttt{SpelledAxioms.as4f}, \texttt{rem\_2\_12\_as4\_of\_as4f} & \texttt{IASAxiomLemmas}\\
+Prop.~2.13\(^{\ast}\) & \raggedright \texttt{prop\_2\_13\_1}, \texttt{\_2}, \texttt{\_3} & \texttt{IASAxiomLemmas}\\
+Prop.~2.14 & \raggedright \texttt{prop\_2\_14\_1}, \texttt{\_2}, \texttt{\_3}, \texttt{\_4}, \texttt{\_4\_isLUB}, \texttt{\_5} & \texttt{IASAxiomLemmas}\\
+Def.~2.15 & \raggedright \texttt{Atom}, \texttt{Atom.ofUc}, \texttt{.loSet}, \texttt{Discriminates} & \texttt{IASAtoms}\\
+Def.~2.16 & \raggedright \texttt{Compatible}, \texttt{Presentation.Omega}, \texttt{Omega} & \texttt{IASTheories}\\
+Prop.~2.17 & \raggedright \texttt{prop\_2\_17} & \texttt{IASCompatibleAtoms}\\
+Prop.~2.18 & \raggedright \texttt{prop\_2\_18} & \texttt{IASCompatibleAtoms}\\
+Prop.~2.19\(^{\ast}\) & \raggedright \texttt{prop\_2\_19\_1}, \texttt{\_2} & \texttt{IASCompatibleAtoms}\\
+Prop.~2.20\(^{\ast}\) & \raggedright \texttt{prop\_2\_20} & \texttt{IASCompatibleAtoms}\\
+Prop.~2.21\(^{\ast}\) & \raggedright \texttt{Spawned}, \texttt{spawned}, \texttt{prop\_2\_21\_1}, \texttt{\_2}, \texttt{\_3} & \texttt{IASSpawned}\\
+Thm.~2.22\(^{\ast}\) & \raggedright \texttt{thm\_2\_22\_1}, \texttt{\_2} & \texttt{IASSubdirect}\\
+\noalign{\vskip 4pt}
+Def.~3.1 & \raggedright \texttt{Atom.Wider} & \texttt{IASAtomJoin}\\
+Def.~3.2 & \raggedright \texttt{Atom.join}, \texttt{.iJoin} & \texttt{IASAtomJoin}\\
+Prop.~3.3 & \raggedright \texttt{prop\_3\_3\_1}, \texttt{\_2}, \texttt{\_3}, \texttt{\_4}, \texttt{\_5} & \texttt{IASAtomJoin}\\
+Cor.~3.4\(^{\dagger}\) & \raggedright \texttt{cor\_3\_4} & \texttt{IASAtomJoin}\\
+Def.~3.5 & \raggedright \texttt{FreerHom}, \texttt{FreerOrAsFree} & \texttt{IASFreedom}\\
+Prop.~3.6 & \raggedright \texttt{prop\_3\_6} & \texttt{IASFreedom}\\
+Def.~3.7 & \raggedright \texttt{dis}, \texttt{disSet} & \texttt{IASFreedom}\\
+Def.~3.8 & \raggedright \texttt{posTh}, \texttt{negTh}, \texttt{Presentation.posTh}, \texttt{.negTh} & \texttt{IASTheories}\\
+Prop.~3.9\(^{\ast}\) & \raggedright \texttt{prop\_3\_9\_1}, \texttt{\_2} & \texttt{IASFreedom}\\
+Def.~3.10\(^{\ast}\) & \raggedright \texttt{fullCross} & \texttt{IASFullCrossing}\\
+Prop.~3.11 & \raggedright \texttt{prop\_3\_11} & \texttt{IASFullCrossing}\\
+Def.~3.12\(^{\ast}\) & \raggedright \texttt{IsFreest} & \texttt{IASFullCrossing}\\
+Thm.~3.13 & \raggedright \texttt{thm\_3\_13} & \texttt{IASFullCrossing}\\
+Cor.~3.14\(^{\ast}\) & \raggedright \texttt{cor\_3\_14} & \texttt{IASFullCrossing}\\
+Cor.~3.15\(^{\ast}\) & \raggedright \texttt{cor\_3\_15} & \texttt{IASFullCrossing}\\
+Def.~3.16\(^{\ast}\) & \raggedright \texttt{crossList} & \texttt{IASFullCrossing}\\
+Def.~3.17\(^{\ast}\) & \raggedright \texttt{crossSet} & \texttt{IASCrossingSets}\\
+Lem.~3.18 & \raggedright \texttt{lem\_3\_18} & \texttt{IASCrossingSets}\\
+Thm.~3.19 & \raggedright \texttt{thm\_3\_19} & \texttt{IASCrossingSets}\\
+Prop.~3.20 & \raggedright \texttt{prop\_3\_20} & \texttt{IASCrossingSets}\\
+Cor.~3.21\(^{\ast}\) & \raggedright \texttt{cor\_3\_21\_1\_models}, \texttt{\_1\_freest}, \texttt{\_1\_unique}, \texttt{\_2} & \texttt{IASCrossingSets}\\
+Def.~3.22 & \raggedright \texttt{SupCongruence} & \texttt{IASSupCongruence}\\
+Def.~3.23 & \raggedright \texttt{Presentation.Aligned} & \texttt{IASCongruences}\\
+Lem.~3.24 & \raggedright \texttt{lem\_3\_24\_ab}, \texttt{\_bc}, \texttt{\_ca}, \texttt{\_posTh}, \texttt{\_finitary} & \texttt{IASAlignment}\\
+Lem.~3.25 & \raggedright \texttt{lem\_3\_25\_1}, \texttt{\_1\_greatest}, \texttt{\_2}, \texttt{lem\_3\_25} & \texttt{IASSupCongruence}\\
+Thm.~3.26\(^{\ast}\) & \raggedright \texttt{thm\_3\_26\_hR}, \texttt{\_iff}, \texttt{\_1}, \texttt{\_2}, \texttt{\_3} & \texttt{IASAlignment}\\
+Cor.~3.27 & \raggedright \texttt{cor\_3\_27} & \texttt{IASAlignment}\\
+\emph{the chain} & \raggedright \texttt{IASExamples.Chain.PM}, \texttt{IASExamples.InfiniteChain.PF} & \texttt{IASExampleChain}\\
+\noalign{\vskip 4pt}
+Prop.~4.1 & \raggedright \texttt{prop\_4\_1}, \texttt{\_general} & \texttt{IASRemovability}\\
+Def.~4.2 & \raggedright \texttt{FullPinMem}, \texttt{Presentation.Pins} & \texttt{IASPinningTerms}\\
+Thm.~4.3 & \raggedright \texttt{thm\_4\_3} & \texttt{IASPinned}\\
+Ex.~4.4\(^{\ast}\) & \raggedright \texttt{IASExamples.InfiniteChain.A4\_atomizes\_PF}, \texttt{.A4\_atomizes\_PM} & \texttt{IASExampleInfiniteChain}\\
+Prop.~4.5 & \raggedright \texttt{prop\_4\_5} & \texttt{IASPinned}\\
+Thm.~4.6 & \raggedright \texttt{thm\_4\_6} & \texttt{IASRemovability}\\
+Def.~4.7 & \raggedright \texttt{Presentation.RM}, \texttt{.WRM}, \texttt{.NRM}, \texttt{.NWRM} & \texttt{IASRemovability}\\
+Lem.~4.8 & \raggedright \texttt{lem\_4\_8} & \texttt{IASRemovability}\\
+Prop.~4.9 & \raggedright \texttt{prop\_4\_9} & \texttt{IASRemovability}\\
+Cor.~4.10 & \raggedright \texttt{cor\_4\_10}, \texttt{\_subset}, \texttt{\_least} & \texttt{IASRemovability}\\
+Prop.~4.11 & \raggedright \texttt{prop\_4\_11\_1}, \texttt{\_2} & \texttt{IASRemovability}\\
+Prop.~4.12 & \raggedright \texttt{prop\_4\_12} & \texttt{IASClassification}\\
+Ex.~4.13\(^{\ast}\) & \raggedright \texttt{ex\_4\_13\_atomizes}, \texttt{\_redundant} & \texttt{IASExampleEveryRedundant}\\
+Def.~4.14 & \raggedright written out: \texttt{\(\phi\).Uc.Finite}, \texttt{\(\phi\).Uc\textsuperscript{c}.Finite} & \texttt{IASAtomCardinality}\\
+Prop.~4.15 & \raggedright \texttt{prop\_4\_15} & \texttt{IASAtomCardinality}\\
+Cor.~4.16\(^{\ast}\) & \raggedright \texttt{cor\_4\_16} & \texttt{IASAtomCardinality}\\
+Cor.~4.17\(^{\ast}\) & \raggedright \texttt{cor\_4\_17} & \texttt{IASAtomCardinality}\\
+Prop.~4.18 & \raggedright \texttt{prop\_4\_18\_1}, \texttt{\_2} & \texttt{IASRemovability}\\
+Prop.~4.19 & \raggedright \texttt{prop\_4\_19\_1}, \texttt{\_2} & \texttt{IASFreestCompletion}\\
+Def.~4.20 & \raggedright \texttt{CompletelyEquivalent} & \texttt{IASCompletions}\\
+Prop.~4.21 & \raggedright \texttt{prop\_4\_21} & \texttt{IASFreestCompletion}\\
+Thm.~4.22\(^{\ast}\) & \raggedright \texttt{Presentation.IsFreestCompletion}, \texttt{thm\_4\_22} & \texttt{IASFreestCompletion}\\
+Cor.~4.23 & \raggedright \texttt{cor\_4\_23} & \texttt{IASFreestCompletion}\\
+Ex.~4.24\(^{\ast}\) & \raggedright \texttt{ex\_4\_24\_A\_atomizes\_S}, \texttt{\_MA\_not\_freest} & \texttt{IASExamplesCompletionChain}\\
+Prop.~4.25 & \raggedright \texttt{prop\_4\_25} & \texttt{IASLimitAtoms}\\
+Prop.~4.26 & \raggedright \texttt{prop\_4\_26} & \texttt{IASLimitAtoms}\\
+Cor.~4.27 & \raggedright \texttt{cor\_4\_27} & \texttt{IASLimitAtoms}\\
+Cor.~4.28 & \raggedright \texttt{cor\_4\_28} & \texttt{IASLimitAtoms}\\
+Prop.~4.29 & \raggedright \texttt{prop\_4\_29} & \texttt{IASLimitAtoms}\\
+Def.~4.30\(^{\ast}\) & \raggedright \texttt{LimitAtom} & \texttt{IASLimitAtoms}\\
+Thm.~4.31 & \raggedright \texttt{thm\_4\_31} & \texttt{IASLimitAtoms}\\
+Rem.~4.32 & \raggedright \texttt{Presentation.IsClosedC}, \texttt{rem\_4\_32\_thm\_4\_31\_birkhoffFrink} & \texttt{IASBirkhoffFrink}\\
+Prop.~4.33 & \raggedright \texttt{prop\_4\_33} & \texttt{IASFreestCompletion}\\
+Prop.~4.34 & \raggedright \texttt{prop\_4\_34} & \texttt{IASClassification}\\
+Prop.~4.35\(^{\ast}\) & \raggedright \texttt{prop\_4\_35} & \texttt{IASClassification}\\
+Ex.~4.36\(^{\ast}\) & \raggedright \texttt{ex\_4\_36\_Omega\_eq}, \texttt{\_nonWeaklyRedundant} & \texttt{IASExamplesCompletionChain}\\
+Prop.~4.37 & \raggedright \texttt{prop\_4\_37\_1}, \texttt{\_2} & \texttt{IASClassification}\\
+Cor.~4.38 & \raggedright \texttt{cor\_4\_38} & \texttt{IASClassification}\\
+\end{longtable}}
+
 \section*{Acknowledgements}
 
 This work was supported by Champalimaud Research, Lisbon, and by the H2020 ICT48 project ALMA: Human Centric Algebraic Machine Learning (grant 952091).
@@ -1168,6 +1329,14 @@ This work was supported by Champalimaud Research, Lisbon, and by the H2020 ICT48
             date={1981},
             volume={78},
             ISBN={0-387-90578-2},
+        }
+
+
+        \bib{IASLean}{misc}{
+            author={Ricciardo, Antonio},
+            title={{IASLean: a Lean 4 formalization of ``Infinite atomized semilattices''}},
+            date={2026},
+            note={\url{https://github.com/antonioricciardo/IASLean}, \href{https://doi.org/10.5281/zenodo.25534448}{doi:10.5281/zenodo.25534448}},
         }
 
         \bib{Kun79}{book}{
@@ -1197,6 +1366,7 @@ This work was supported by Champalimaud Research, Lisbon, and by the H2020 ICT48
             title={{Algebraic Machine Learning: learning as computing subsets of the subdirect decomposition from Abstract Algebra}},
             booktitle={Advances in Neural Information Processing Systems (NeurIPS 2026)},
             date={2026},
+            note={\href{https://openreview.net/pdf?id=dhg9MiFY8n}{{\tt openreview.net/pdf?id=dhg9MiFY8n}}},
         }
 
         \bib{MarPol18}{article}{
@@ -1239,6 +1409,27 @@ This work was supported by Champalimaud Research, Lisbon, and by the H2020 ICT48
             volume={87},
             pages={Paper No. 29, 9 pp.},
             note={\href{https://doi.org/10.1007/s00012-026-00942-x}{doi:10.1007/s00012-026-00942-x}},
+        }
+
+        \bib{Mathlib20}{inproceedings}{
+            author={{The mathlib Community}},
+            title={{The Lean mathematical library}},
+            booktitle={Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)},
+            publisher={ACM, New York},
+            date={2020},
+            pages={367--381},
+        }
+
+        \bib{MouUll21}{inproceedings}{
+            author={de Moura, Leonardo},
+            author={Ullrich, Sebastian},
+            title={{The Lean 4 theorem prover and programming language}},
+            booktitle={Automated Deduction -- CADE 28},
+            series={Lecture Notes in Computer Science},
+            volume={12699},
+            publisher={Springer, Cham},
+            date={2021},
+            pages={625--635},
         }
 
         \bib{Pap64}{article}{

@@ -22,7 +22,9 @@ Design choices:
 * Cor 3.4 is stated for an arbitrary positive theory and then for the compatible atoms of a
   set of atoms (`Omega T A`) and of a presented semilattice (`P.Omega`).
 -/
-import InfiniteAtomizedSemilattices.IASCompatibleAtoms
+module
+
+public import InfiniteAtomizedSemilattices.IASCompatibleAtoms
 
 /-!
 # IASLean §3 — the join of atoms (Defs 3.1 and 3.2, Prop 3.3, Cor 3.4)
@@ -39,6 +41,8 @@ import InfiniteAtomizedSemilattices.IASCompatibleAtoms
   `join_mem_Omega`, `iJoin_mem_Omega` (carrier-free) and `Presentation.join_mem_Omega`,
   `Presentation.iJoin_mem_Omega` (for a presented semilattice).
 -/
+
+@[expose] public section
 
 universe u v
 

@@ -33,7 +33,9 @@ Design choices:
 Choice: none. `redundantM_of_wrDiscrM_of_fullPinMem` replaces the atoms `ψ_c` of the proof
 of Prop 4.11 (2) by the set `{ψ ∈ Ω(M) | ψ ≠ φ ∧ Uᶜ(ψ) ⊆ Uᶜ(φ)}`.
 -/
-import InfiniteAtomizedSemilattices.IASPinningTerms
+module
+
+public import InfiniteAtomizedSemilattices.IASPinningTerms
 
 /-!
 # IASLean §4 — redundancy and weak redundancy (Def 4.7), carrier-free
@@ -60,6 +62,8 @@ import InfiniteAtomizedSemilattices.IASPinningTerms
 
 **Ex 4.13** (`example:every_atom_redundant`) is IASExampleEveryRedundant.
 -/
+
+@[expose] public section
 
 universe u v
 

@@ -33,9 +33,11 @@ chain constructions of Prop 4.25 and Prop 4.26, where the text chooses as well;
 `redundantM_notUnionNR_const` and `limit_mem_Omega_of_chain` use no choice. Cor 4.28 uses
 the dependent choice of IASChainCondition.
 -/
-import InfiniteAtomizedSemilattices.IASCompletions
-import InfiniteAtomizedSemilattices.IASChainCondition
-import Mathlib.SetTheory.Ordinal.Basic
+module
+
+public import InfiniteAtomizedSemilattices.IASCompletions
+public import InfiniteAtomizedSemilattices.IASChainCondition
+public import Mathlib.SetTheory.Ordinal.Basic
 
 /-!
 # IASLean §4 — chains of atoms, limit atoms and Theorem 4.31 (Prop 4.25 – Thm 4.31)
@@ -62,6 +64,8 @@ import Mathlib.SetTheory.Ordinal.Basic
   `Presentation.cor_4_27` — **Cor 4.27**; `Presentation.cor_4_28` — **Cor 4.28**; and the
   text of Rem 4.32.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -621,7 +625,7 @@ noncomputable def nextAtom (T : TermSet C) (A : Set (Atom C)) (φ : Atom C) (c :
 theorem nextAtom_of_not_nonempty {φ : Atom C} {c : C} {S : Set (Atom C)}
     (hS : ¬ S.Nonempty) : nextAtom T A φ c S = φ := by
   unfold nextAtom
-  rw [dif_neg (fun h => hS h.1)]
+  rw [dite_eq_right (fun h => hS h.1)]
 
 /-- The successor step returns a compatible atom lower than `c` and strictly narrower than
 the last atom built. -/
@@ -632,7 +636,7 @@ theorem nextAtom_succ {φ : Atom C} {c : C} {S : Set (Atom C)} (hS : S.Nonempty)
     nextAtom T A φ c S ∈ Omega T A ∧ (nextAtom T A φ c S).Uc ⊂ ⋂₀ (Atom.Uc '' S) ∧
       c ∈ (nextAtom T A φ c S).Uc := by
   unfold nextAtom
-  rw [dif_pos ⟨hS, hc⟩, if_pos hmem, dif_pos hex]
+  rw [dite_eq_left ⟨hS, hc⟩, ite_eq_left hmem, dite_eq_left hex]
   exact hex.choose_spec
 
 /-- The limit step returns the limit atom of the atoms built so far. -/
@@ -641,7 +645,7 @@ theorem nextAtom_limit {φ : Atom C} {c : C} {S : Set (Atom C)} (hS : S.Nonempty
     (hmem : Atom.ofUc (⋂₀ (Atom.Uc '' S)) ⟨c, hc⟩ ∉ S) :
     nextAtom T A φ c S = Atom.ofUc (⋂₀ (Atom.Uc '' S)) ⟨c, hc⟩ := by
   unfold nextAtom
-  rw [dif_pos ⟨hS, hc⟩, if_neg hmem]
+  rw [dite_eq_left ⟨hS, hc⟩, ite_eq_right hmem]
 
 /-- The family `(φ_α)` of the proof of Thm 4.31, indexed by a well-ordered type: `φ_α` is
 the step `nextAtom` applied to the set of the `φ_β`, `β < α`. -/

@@ -20,7 +20,9 @@ Design choices:
   `posTh T A₁ = posTh T A₂`, which follows from complete equivalence
   (`posTh_eq_of_posTh_all_eq`).
 -/
-import InfiniteAtomizedSemilattices.IASAtomCardinality
+module
+
+public import InfiniteAtomizedSemilattices.IASAtomCardinality
 
 /-!
 # IASLean §4 — Completions, carrier-free (Prop 4.19 – Cor 4.23)
@@ -35,6 +37,8 @@ Contents:
   `cor_4_23_theory`.
 * `Free.lift` — a term of `T` read as a term of a larger set of terms.
 -/
+
+@[expose] public section
 
 universe u
 

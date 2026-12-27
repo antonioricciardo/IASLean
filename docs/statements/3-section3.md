@@ -586,7 +586,7 @@ theorem cor_3_21_1_unique {T : TermSet C} {R : Set (Duple C)}
 theorem cor_3_21_2 {T : TermSet C} {A : Set (Atom C)} {R : Set (Duple C)}
     {L : List (Duple C)} (hL : ∀ r ∈ L, IsDupleOf T r)
     (hRL : R = {d | d ∈ L}) :
-    posTh T (crossSet (Omega T A) R) = posTh T (crossList (Omega T A) L)
+    posTh T (crossSet (Omega T A) R) = posTh T (crossList A L)
 ```
 
 **Reading.** Let `F` be the semilattice spawned with terms `T` by the atoms that discriminate
@@ -594,13 +594,16 @@ no duple of `R` (`crossSet Set.univ R`). (1) Every duple of `R` is positive in `
 freer or as free as every semilattice `N` with terms `T` in which the duples of `R` are
 positive; and every semilattice with terms `T` that models `R⁺` and is freer or as free as
 `F` is isomorphic to `F` by an interpretation-preserving isomorphism. (2) If `R` is the set
-of the members of a list `L` of duples of `T`, the two full crossings from `Ω(M)` have the
-same positive theory.
+of the members of a list `L` of duples of `T`, the full crossing of `R` from `Ω(M)` (Def 3.17)
+and the successive full crossings of the members of `L` from `A` (Def 3.16) have the same
+positive theory. Here `A` is any set of atoms and `Ω(M)` is `Omega T A`.
 
 **Correspondence.** *Encoded*. Here the freest model is a semilattice, and "freest" is
 Def 3.5 itself, with homomorphisms: `cor_3_21_1_models` and `_freest` are existence,
 `_unique` is uniqueness. `N` may live in any universe. (2) is equality of positive theories;
-that the common semilattice is the freest model of `Th₀⁺(M) ∪ R⁺` is Prop 3.20.
+that the common semilattice is the freest model of `Th₀⁺(M) ∪ R⁺` is Prop 3.20. The crossing
+of Def 3.16 starts from any atomization `A` of `M`, as that definition allows; the case
+`A = Ω(M)` is `crossSet_posTh_eq_crossList`.
 
 **Proof.** The paper's.
 
@@ -895,7 +898,7 @@ theorem thm_3_26_1 (h : Atomizes P A) {r : Duple C}
       (P.quot (SupCongruence.principal (P.nu ⟨r.2, hr.2⟩)
           (P.nu ⟨r.1, hr.1⟩ ⊔ P.nu ⟨r.2, hr.2⟩))
         (P.thm_3_26_1_aligned hr))
-      (fullCross (_root_.Omega P.T A) r)
+      (fullCross A r)
 
 -- Presentation.thm_3_26_2_hR · IASAlignment.lean
 theorem thm_3_26_2_hR (h : Atomizes P A) {R : Set (Duple C)} (hfin : R.Finite)
@@ -930,23 +933,24 @@ theorem thm_3_26_3 [Nonempty C] (h : Atomizes P A) {r : Duple C}
       (P.quot (SupCongruence.principal (P.nu ⟨r.1, hr.1⟩)
           (P.nu ⟨r.2, hr.2⟩))
         (P.thm_3_26_3_aligned hr))
-      (crossList (_root_.Omega P.T A) [(r.2, r.1), r])
+      (crossList A [(r.2, r.1), r])
 ```
 
 **Reading.** `A` is an atomization of `M` and `R` a set of duples of `M`. Main statement:
 `ker h_R` is the least element of the set of the aligned congruences above `θ_R`
 (`thm_3_26_hR`); the same with `ker h_R` described by atoms (`thm_3_26`); and `θ_R = ker h_R`
 if and only if `θ_R` is aligned. (1) For a duple `r` of `M`, the quotient of `M` by
-`Θ(ν_M(r_R), ν_M(r_L) ⊔ ν_M(r_R))` is atomized by the full crossing of `r` in `Ω(M)`. (2) If
+`Θ(ν_M(r_R), ν_M(r_L) ⊔ ν_M(r_R))` is atomized by the full crossing of `r` in `A`. (2) If
 `R` is finite, `θ_R = ker h_R`, and `M/θ_R` is atomized by `Ω(M) ∖ dis_M(R)`; and the join of
 finitely many principal congruences `Θ(ν_M(t), ν_M(s))` is aligned. (3) The quotient of `M`
 by `Θ(ν_M(r_L), ν_M(r_R))` is atomized by the full crossing of `(r_R, r_L)` and then of `r`
-in `Ω(M)`.
+in `A`.
 
 **Correspondence.** *Encoded*. "`□_R M = M/θ`" is `θ = ker h_R` in the main statement and in
 (2). In (1) and (3) it is said the other way round, and more concretely: the quotient, as a
 semilattice over `C` with terms `T`, is atomized by the set of atoms that defines the full
-crossing (Defs 3.10 and 3.16), so it is that full crossing by Prop 2.21. The regular elements
+crossing (Defs 3.10 and 3.16), so it is that full crossing by Prop 2.21. That crossing is
+taken from the atomization `A`, which is any atomization of `M`. The regular elements
 `a`, `b` are the values of the two terms of a duple `r`, `a = ν_M(r_L)` and `b = ν_M(r_R)`;
 every element is such a value. "Finitely generated congruence" is the join of a finite set
 of principal congruences (`fgCongruence S`, `S` finite). (3) carries `[Nonempty C]`.

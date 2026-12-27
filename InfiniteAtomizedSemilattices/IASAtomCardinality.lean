@@ -29,9 +29,11 @@ Design choices:
 
 No choice is used in this file.
 -/
-import InfiniteAtomizedSemilattices.IASRedundancy
-import InfiniteAtomizedSemilattices.IASFullCrossing
-import InfiniteAtomizedSemilattices.IASPinned
+module
+
+public import InfiniteAtomizedSemilattices.IASRedundancy
+public import InfiniteAtomizedSemilattices.IASFullCrossing
+public import InfiniteAtomizedSemilattices.IASPinned
 
 /-!
 # IASLean §4 — finite atoms, atomization by non-redundant atoms (Def 4.14 – Cor 4.17)
@@ -48,6 +50,8 @@ import InfiniteAtomizedSemilattices.IASPinned
   `Presentation.cor_4_16` — **Cor 4.16**; `Presentation.cor_4_17` — **Cor 4.17**;
   `Presentation.isLeastAtomization_nwrM_of_isFreest_of_isComplete` — the prose after it.
 -/
+
+@[expose] public section
 
 universe u v w
 

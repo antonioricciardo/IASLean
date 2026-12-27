@@ -29,8 +29,10 @@ Design choices:
 Choice: `completionMap` (Prop 4.19 (1), ⇐) chooses a term for each element (`Exists.choose`
 on `nu_surjective`), the paper's "define `i(ν_S(t)) = ν_M(t)`".
 -/
-import InfiniteAtomizedSemilattices.IASCompletions
-import InfiniteAtomizedSemilattices.IASLimitAtoms
+module
+
+public import InfiniteAtomizedSemilattices.IASCompletions
+public import InfiniteAtomizedSemilattices.IASLimitAtoms
 
 /-!
 # IASLean §4 — completions and the freest completion (Prop 4.19, Thm 4.22, Cor 4.23)
@@ -51,6 +53,8 @@ Contents:
   completion of `S` (first step of the proof of Prop 4.21). **Prop 4.21**: `prop_4_21`.
 * **Prop 4.33**: `prop_4_33`.
 -/
+
+@[expose] public section
 
 universe u v w w'
 

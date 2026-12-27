@@ -18,11 +18,15 @@ IASBirkhoffFrinkLattice).
 
 No choice is used in this file.
 -/
-import InfiniteAtomizedSemilattices.IASAxiomLemmas
+module
+
+public import InfiniteAtomizedSemilattices.IASAxiomLemmas
 
 /-!
 # IASLean §4 — Rem 4.32: closed sets of constants
 -/
+
+@[expose] public section
 
 universe u v
 

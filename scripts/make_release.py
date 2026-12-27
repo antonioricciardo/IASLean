@@ -21,7 +21,10 @@ checks that the tree is one that can be published:
      Quot.sound, and the sweep reporting OK;
   7. every file of the list exists, the file in paper\ is the arXiv source recorded in
      release_info.json (same SHA-256), and no file to be published contains the path of a
-     folder of this machine.
+     folder of this machine;
+  8. the files for the Palomar registry meet its source rules, and formalization.yaml has no
+     value left to fill in (scripts\palomar\precheck.py): the commit of a release is the
+     one that gets registered.
 
 A failed check 6 means: run scripts\build_all.cmd again. Messages are ASCII on purpose.
 Python 3.7 or later.
@@ -47,17 +50,23 @@ PUBLIC = [
     ".gitattributes",
     ".gitignore",
     ".github/workflows/ci.yml",
+    ".github/workflows/palomar-preflight.yml",
     "CITATION.cff",
+    "Challenge.lean",
     "IASLean-statements.pdf",
     "LICENSE",
     "README.md",
+    "Solution.lean",
     LIB_NAME + ".lean",
     "audit.log",
     "build.log",
+    "comparator.json",
     "docs/NOTES.md",
+    "formalization.yaml",
     "lake-manifest.json",
     "lakefile.toml",
     "lean-toolchain",
+    "palomar_spec.json",
     "paper/InfiniteSemilattices2026.pdf",
     "paper/InfiniteSemilattices2026.tex",
     "paper/README.md",
@@ -67,6 +76,10 @@ PUBLIC = [
     "scripts/gen_axiom_audit.py",
     "scripts/leansrc.py",
     "scripts/make_release.py",
+    "scripts/palomar/closure_template.lean.txt",
+    "scripts/palomar/gen_challenge.py",
+    "scripts/palomar/precheck.py",
+    "scripts/palomar/run_comparator.py",
     "scripts/release_info.json",
     "scripts/scan_sorries.py",
     "scripts/stamp_release.py",
@@ -79,13 +92,13 @@ PUBLIC = [
 
 LOCAL_PATH = re.compile(r"[A-Za-z]:\\\\?Users\\|/home/[A-Za-z0-9_.-]+/|/Users/[A-Za-z0-9_.-]+/")
 TEXT_SUFFIXES = {".lean", ".md", ".py", ".cmd", ".log", ".toml", ".json", ".cff", ".yml",
-                 ".tex", ""}
+                 ".yaml", ".txt", ".tex", ""}
 
 
 def imported_modules():
     names = []
     for line in ROOT_MODULE.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\s*import\s+" + LIB_NAME + r"\.(\w+)\s*$", line)
+        m = re.match(r"\s*(?:public\s+)?import\s+" + LIB_NAME + r"\.(\w+)\s*$", line)
         if m:
             names.append(m.group(1))
     return names
@@ -268,6 +281,7 @@ def main(argv):
         ("5. no sorry in the library", lambda: check_script("scan_sorries.py", LIB_NAME)),
         ("6. build.log and audit.log", check_logs),
         ("7. files to publish", lambda: check_files(files, info)),
+        ("8. files for the Palomar registry", lambda: check_script("palomar/precheck.py")),
     ]
     for title, fn in steps:
         result = fn()

@@ -17,9 +17,25 @@ Design choices:
   `TermSet C` (`IsFinitary`, `IsComplete`) rather than two fixed sets of terms, so every
   statement made under them holds for any set of terms with the property.
 -/
--- Imports are targeted: the whole of Mathlib is never imported.
-import Mathlib.Order.Lattice          -- SemilatticeSup, sup_eq_right
-import Mathlib.Data.Set.Finite.Basic  -- Set.Finite, toFinset, Finset machinery
+module
+
+-- Imports are targeted: the whole of Mathlib is never imported.  This file imports every
+-- Mathlib module the library uses (apart from the three more of the IASMathlib files), so
+-- that all the definitions of the library are elaborated with the same instances in scope.
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Quot
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
+public import Mathlib.Order.Bounds.Basic
+public import Mathlib.Order.Bounds.Lattice
+public import Mathlib.Order.Lattice
+public import Mathlib.Order.WellFounded
+public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import Mathlib.SetTheory.Ordinal.Basic
 
 /-!
 # IASLean §2 — sets of terms and the freest semilattices
@@ -40,6 +56,8 @@ paper's operation `⊙` is Lean's `⊔`; "`a ≤ b` if and only if `M ⊨ (b = a
 * `TermSet.mem_of_finite_of_nonempty`, `Free.ofFin`, `Free.toAll` — prose after Def 2.6:
   `F_C(∅) ⊆ F_{C;T}(∅) ⊆ F̃_C(∅)`.
 -/
+
+@[expose] public section
 
 universe u
 

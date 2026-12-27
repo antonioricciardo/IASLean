@@ -20,9 +20,11 @@ Design choices:
   axioms as the paper writes them are `SpelledAxioms`, and
   `atomizes_iff_exists_spelledAxioms` proves the two definitions equivalent.
 -/
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Order.Bounds.Lattice
-import InfiniteAtomizedSemilattices.IASTheories
+module
+
+public import Mathlib.Order.Bounds.Basic
+public import Mathlib.Order.Bounds.Lattice
+public import InfiniteAtomizedSemilattices.IASTheories
 
 /-!
 # IASLean §2 — presented semilattices and the predicate `Atomizes`
@@ -55,6 +57,8 @@ import InfiniteAtomizedSemilattices.IASTheories
 * `Pfree T` (`F_{C;T}(∅)` presented by the identity), `Pfree_fin_finitelyGenerated`,
   `Pfree_all_complete`, and `Atomizes.nu_isLUB'` (`nu_isLUB` derived from `Atomizes` alone).
 -/
+
+@[expose] public section
 
 universe u v w
 

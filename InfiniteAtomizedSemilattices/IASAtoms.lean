@@ -22,8 +22,14 @@ Design choices:
   than `ψ`", which is the reverse of the inclusion order that `Atom C` receives in IASAtomJoin;
   statements about width use the word `wider`.
 -/
-import Mathlib.Data.Set.Lattice       -- sUnion/iUnion membership
-import InfiniteAtomizedSemilattices.IASBasic
+module
+
+public import Mathlib.Data.Set.Lattice.Bounded   -- sUnion/iUnion membership (the five parts of
+public import Mathlib.Data.Set.Lattice.Disjoint  -- the former Mathlib.Data.Set.Lattice)
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
+public import InfiniteAtomizedSemilattices.IASBasic
 
 /-!
 # IASLean §2 — atoms over `C`
@@ -39,6 +45,8 @@ import InfiniteAtomizedSemilattices.IASBasic
   sets of constants.
 * `Free.lo` — the same relation on the terms `t : Free T`.
 -/
+
+@[expose] public section
 
 universe u
 

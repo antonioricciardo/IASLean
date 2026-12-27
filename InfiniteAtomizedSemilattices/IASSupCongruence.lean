@@ -17,8 +17,10 @@ the proof of Thm 3.26 (2). Nothing here refers to atoms, terms or presentations.
 The relation of a congruence is accessed through `SupCongruence.rel`; the projection to the
 quotient is called `proj` (`mk` is the structure's constructor).
 -/
-import Mathlib.Data.Quot
-import InfiniteAtomizedSemilattices.IASBasic
+module
+
+public import Mathlib.Data.Quot
+public import InfiniteAtomizedSemilattices.IASBasic
 
 /-!
 # IASLean §3 — congruences of join-semilattices
@@ -33,6 +35,8 @@ Generic over `[SemilatticeSup M]`; no `C`, no terms, no atoms.
 * The Correspondence Theorem for a principal congruence of a quotient: `diag`,
   `sSup_empty_rel`, `comap`, `quotCongr`, `comap_principal_proj`.
 -/
+
+@[expose] public section
 
 universe v
 

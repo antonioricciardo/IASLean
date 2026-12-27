@@ -52,7 +52,7 @@ open Lean in
   let mut count : Nat := 0
   let mut used : List Name := []
   let mut bad : List (Name × List Name) := []
-  for (n, _) in env.constants.map₁.toList do
+  for n in env.constants.fold (fun acc n _ => n :: acc) ([] : List Name) do
     if let some idx := env.getModuleIdxFor? n then
       if (mods[idx.toNat]!).getRoot == `InfiniteAtomizedSemilattices then
         count := count + 1
@@ -116,8 +116,9 @@ def text():
                          % sorted(set(by_mod) ^ set(mods)))
     public = sum(1 for d in ds if not d['private'])
     private = sum(1 for d in ds if d['private'])
-    out = ['import InfiniteAtomizedSemilattices\n',
-           HEADER.format(n=public, m=len(mods), p=private)]
+    out = ['module\n\n']
+    out += ['import all InfiniteAtomizedSemilattices.%s\n' % m for m in mods]
+    out.append(HEADER.format(n=public, m=len(mods), p=private))
     for m in mods:
         out.append('\n' + comment_line(m) + '\n')
         for d in sorted(by_mod[m], key=lambda d: d['line']):

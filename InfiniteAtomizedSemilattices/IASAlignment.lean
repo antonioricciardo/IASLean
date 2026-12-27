@@ -24,7 +24,9 @@ Correspondence with the text:
   where the text names the homomorphism `g : □_R M → M/θ`.
 -/
 
-import InfiniteAtomizedSemilattices.IASCongruences
+module
+
+public import InfiniteAtomizedSemilattices.IASCongruences
 
 /-!
 # IASLean §3 — Lem 3.24, Lem 3.25, Thm 3.26, Cor 3.27
@@ -42,6 +44,8 @@ import InfiniteAtomizedSemilattices.IASCongruences
 * Cor 3.27: `crossingCongruence_rel_iff_exists_finite`, `cor_3_27_mpr`, `cor_3_27_mp`,
   `cor_3_27`.
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -389,7 +393,7 @@ theorem thm_3_26_1_aligned {r : Duple C} (hr : IsDupleOf P.T r) :
 
 /-- **Thm 3.26 (1)** · `\label{theorem:congruences}`: `□_{a≤b} M = M/Θ(b, a ⊙ b)`, stated
 as "the quotient `M/Θ(b, a ⊙ b)` is atomized by the atoms of the full crossing of `(a, b)`"
-(Def 3.10, over the atomization `Ω(M)`). Proof of the text: by Lem 3.25,
+(Def 3.10, over any atomization `A` of `M`). Proof of the text: by Lem 3.25,
 `Θ(b, a ⊙ b) = θ_{{(a, b)}}` is `T`-aligned, so it is `ker h_{{(a, b)}}` by the main
 statement; and `□_{a≤b} M = □_{{(a, b)}} M` by Cor 3.21 (2). -/
 theorem thm_3_26_1 (h : Atomizes P A) {r : Duple C}
@@ -398,7 +402,7 @@ theorem thm_3_26_1 (h : Atomizes P A) {r : Duple C}
       (P.quot (SupCongruence.principal (P.nu ⟨r.2, hr.2⟩)
           (P.nu ⟨r.1, hr.1⟩ ⊔ P.nu ⟨r.2, hr.2⟩))
         (P.thm_3_26_1_aligned hr))
-      (fullCross (_root_.Omega P.T A) r) := by
+      (fullCross A r) := by
   have hR : ∀ q ∈ ({r} : Set (Duple C)), IsDupleOf P.T q := by
     intro q hq
     rw [Set.mem_singleton_iff] at hq
@@ -423,7 +427,7 @@ theorem thm_3_26_1 (h : Atomizes P A) {r : Duple C}
   -- … and `□_{a≤b} M = □_{{(a,b)}} M` by Cor 3.21 (2)
   have hset : ({r} : Set (Duple C)) = {d : Duple C | d ∈ [r]} := by
     ext q
-    simp only [Set.mem_singleton_iff, Set.mem_setOf_eq, List.mem_singleton]
+    simp only [Set.mem_singleton_iff, Set.mem_ofPred_eq, List.mem_singleton]
   have hdupL : ∀ q ∈ [r], IsDupleOf P.T q := by
     intro q hq
     rw [List.mem_singleton] at hq
@@ -431,7 +435,7 @@ theorem thm_3_26_1 (h : Atomizes P A) {r : Duple C}
   refine atomizes_iff_posTh_eq.mpr ⟨?_, ?_⟩
   · rw [key _]
     exact cor_3_21_2 hdupL hset
-  · exact fullCross_spawns (Spawns.mono (subset_Omega P.T A) h.as6) hr.2
+  · exact fullCross_spawns h.as6 hr.2
 
 /-! ### Thm 3.26 (2) — finite sets of duples, finitely generated congruences -/
 
@@ -635,8 +639,8 @@ theorem thm_3_26_3_crossSet [Nonempty C] (h : Atomizes P A) {r : Duple C}
 
 /-- **Thm 3.26 (3)** · `\label{theorem:congruences}`: `M/Θ(a, b) = □_{a≤b}□_{b≤a} M`,
 stated as "the quotient `M/Θ(a, b)` is atomized by the atoms of `□_{a≤b}□_{b≤a} M`"
-(Def 3.16: the list `[(b, a), (a, b)]`, crossed from left to right, over the atomization
-`Ω(M)`). Proof of the text: `Θ(a, b) = θ_R` for `R = {(b, a), (a, b)}`, and
+(Def 3.16: the list `[(b, a), (a, b)]`, crossed from left to right, over any atomization
+`A` of `M`). Proof of the text: `Θ(a, b) = θ_R` for `R = {(b, a), (a, b)}`, and
 `□_R M = □_{a≤b}□_{b≤a} M` by Def 3.16 and Cor 3.21 (2); apply (2). -/
 theorem thm_3_26_3 [Nonempty C] (h : Atomizes P A) {r : Duple C}
     (hr : IsDupleOf P.T r) :
@@ -644,7 +648,7 @@ theorem thm_3_26_3 [Nonempty C] (h : Atomizes P A) {r : Duple C}
       (P.quot (SupCongruence.principal (P.nu ⟨r.1, hr.1⟩)
           (P.nu ⟨r.2, hr.2⟩))
         (P.thm_3_26_3_aligned hr))
-      (crossList (_root_.Omega P.T A) [(r.2, r.1), r]) := by
+      (crossList A [(r.2, r.1), r]) := by
   have hdupL : ∀ q ∈ [((r.2, r.1) : Duple C), r], IsDupleOf P.T q := by
     intro q hq
     rcases List.mem_cons.mp hq with rfl | hq'
@@ -654,7 +658,7 @@ theorem thm_3_26_3 [Nonempty C] (h : Atomizes P A) {r : Duple C}
   have hset : ({r, (r.2, r.1)} : Set (Duple C)) =
       {d : Duple C | d ∈ [((r.2, r.1) : Duple C), r]} := by
     ext q
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_ofPred_eq]
     rw [List.mem_cons, List.mem_singleton]
     exact or_comm
   -- `□_R M = □_{a≤b}□_{b≤a} M` by Def 3.16 and Cor 3.21 (2): the two sets of atoms have
@@ -665,9 +669,7 @@ theorem thm_3_26_3 [Nonempty C] (h : Atomizes P A) {r : Duple C}
     simp only [Presentation.quot_T]
     exact cor_3_21_2 hdupL rfl
   · -- (AS6) for `□_{a≤b}□_{b≤a} M`
-    exact fullCross_spawns
-      (fullCross_spawns (Spawns.mono (subset_Omega P.T A) h.as6) hr.1)
-      hr.2
+    exact fullCross_spawns (fullCross_spawns h.as6 hr.1) hr.2
 
 /-! ## Cor 3.27 — alignment of `θ_R` is decided by the finite subsets of `R` -/
 

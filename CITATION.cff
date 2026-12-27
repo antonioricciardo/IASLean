@@ -2,9 +2,13 @@ cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
 type: software
 title: "IASLean: a Lean 4 formalization of \"Infinite Atomized Semilattices\""
-version: "3.0.0"
-date-released: "2026-12-23"
-doi: "10.5281/zenodo.25534449"
+version: "4.0.0"
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25688858"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25534448"
+    description: "All versions of IASLean"
 license: Apache-2.0
 repository-code: "https://github.com/antonioricciardo/IASLean"
 authors:
@@ -23,5 +27,5 @@ references:
         given-names: "David"
       - family-names: "G. de Polavieja"
         given-names: "Gonzalo"
-    url: "https://arxiv.org/abs/2311.01389v3"
-    notes: "The text that this version of the library formalizes: arXiv:2311.01389v3"
+    url: "https://arxiv.org/abs/2311.01389v4"
+    notes: "The text that this version of the library formalizes: arXiv:2311.01389v4"

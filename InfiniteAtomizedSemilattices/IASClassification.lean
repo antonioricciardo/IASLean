@@ -28,8 +28,10 @@ Design choices:
 
 No choice is used in this file.
 -/
-import InfiniteAtomizedSemilattices.IASLimitAtoms
-import InfiniteAtomizedSemilattices.IASPinned
+module
+
+public import InfiniteAtomizedSemilattices.IASLimitAtoms
+public import InfiniteAtomizedSemilattices.IASPinned
 
 /-!
 # IASLean §4 — pinned, coinfinite and cofinite atoms (Props 4.12, 4.34, 4.35, 4.37,
@@ -47,6 +49,8 @@ Cor 4.38)
 * `Presentation.prop_4_37_1`, `Presentation.prop_4_37_2` — **Prop 4.37**;
   `Presentation.cor_4_38` — **Cor 4.38**.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -235,7 +239,7 @@ theorem cor_4_38_theory {T : TermSet C} {A B : Set (Atom C)} {φ : Atom C}
       have h : φ.Ucᶜᶜ = (∅ : Set C)ᶜ := congrArg compl hne
       rwa [compl_compl, Set.compl_empty] at h
     obtain ⟨c₀, _⟩ := Atom.Uc_nonempty φ
-    haveI : Nonempty C := ⟨c₀⟩
+    have : Nonempty C := ⟨c₀⟩
     have hφzero : φ = Atom.zero C := by
       apply Atom.Uc_injective
       rw [hUuniv, Atom.zero_Uc]
@@ -390,7 +394,7 @@ theorem prop_4_35_theory {R : List (Duple C)} (hR : ∀ r ∈ R, IsFGDuple r)
     obtain ⟨c, hcU, hcn⟩ := (hco.sdiff hfin).nonempty
     have hcX : c ∉ X := fun h => hcn (Set.mem_union_left _ h)
     have hcR : ∀ r ∈ R, c ∉ r.1 ∪ r.2 := fun r hr h =>
-      hcn (Set.mem_union_right _ (Set.mem_biUnion hr h))
+      hcn (Set.mem_union_right _ (Set.mem_iUnion₂.mpr ⟨r, hr, h⟩))
     -- `N = {0 < 1}`, with `c` interpreted as `1` and every other constant as `0`, is the
     -- semilattice of the atom `ψ_c`; it models `R⁺`
     have hN : ({d | d ∈ R} : Set (Duple C)) ⊆ posTh (TermSet.fin C) {Atom.single c} := by
@@ -440,7 +444,7 @@ for `⊖_C` by the note after Def 4.7; otherwise the pinning term `T_φ` exists,
 theorem prop_4_37_1 (P : Presentation C M) {φ : Atom C} (hcof : φ.Ucᶜ.Finite)
     (_hφ : φ ∈ P.Omega) (hwr : φ ∈ P.WRM) : φ ∈ P.RM := by
   obtain ⟨c0, -⟩ := φ.Uc_nonempty
-  haveI : Nonempty C := ⟨c0⟩
+  have : Nonempty C := ⟨c0⟩
   by_cases h0 : φ = Atom.zero C
   · rw [h0] at hwr ⊢
     exact P.zero_mem_WRM_iff_mem_RM.mp hwr

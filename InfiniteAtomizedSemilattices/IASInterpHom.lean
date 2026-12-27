@@ -19,7 +19,9 @@ that is a term of both sets of terms, so `InterpHom` can be stated without `T �
 
 No choice is used in this file.
 -/
-import InfiniteAtomizedSemilattices.IASPresentation
+module
+
+public import InfiniteAtomizedSemilattices.IASPresentation
 
 /-!
 # IASLean §2 — Interpretation-preserving homomorphisms and completions (Defs 2.8, 2.9)
@@ -37,6 +39,8 @@ import InfiniteAtomizedSemilattices.IASPresentation
 * `Presentation.InterpIso` — an interpretation-preserving isomorphism: mutually inverse
   interpretation-preserving homomorphisms.
 -/
+
+@[expose] public section
 
 universe u v w x
 

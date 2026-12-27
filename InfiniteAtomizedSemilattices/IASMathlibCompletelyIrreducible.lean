@@ -13,9 +13,11 @@ the infimum of completely inf-irreducible elements (`sInf_sInfIrred_ge_eq`,
 `exists_sInfIrred_decomposition`).  Neither is in the version of Mathlib this library uses.
 The file is used for Rem 4.32 (IASBirkhoffFrinkLattice).
 -/
-import Mathlib.Order.CompactlyGenerated.Basic
-import Mathlib.Order.Irreducible
-import Mathlib.Order.Zorn
+module
+
+public import Mathlib.Order.CompactlyGenerated.Basic
+public import Mathlib.Order.Irreducible
+public import Mathlib.Order.Zorn
 
 /-!
 # Completely inf-irreducible elements and the Birkhoff–Frink decomposition
@@ -49,6 +51,8 @@ cover.
 completely meet-irreducible, completely inf-irreducible, algebraic lattice, compactly
 generated lattice, Birkhoff–Frink
 -/
+
+@[expose] public section
 
 variable {α : Type*}
 
@@ -144,7 +148,7 @@ infimum of the completely inf-irreducible elements above it. -/
 theorem sInf_sInfIrred_ge_eq [IsCompactlyGenerated α] (a : α) :
     sInf {m : α | sInfIrred m ∧ a ≤ m} = a := by
   apply le_antisymm
-  · refine le_iff_compact_le_imp.mpr fun k hk hkle => ?_
+  · refine le_iff_forall_isCompactElement.mpr fun k hk hkle => ?_
     by_contra hka
     obtain ⟨m, ham, hkm, hm⟩ := hk.exists_sInfIrred_of_not_le hka
     have hmem : m ∈ {m : α | sInfIrred m ∧ a ≤ m} := ⟨hm, ham⟩

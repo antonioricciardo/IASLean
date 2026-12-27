@@ -41,13 +41,17 @@ Design choices:
 No declaration of the library depends on this file.
 Choice: Zorn's lemma, in `IsCompactElement.exists_sInfIrred_of_not_le`.
 -/
-import InfiniteAtomizedSemilattices.IASBirkhoffFrinkAtoms
-import InfiniteAtomizedSemilattices.IASMathlibCompletelyIrreducible
-import InfiniteAtomizedSemilattices.IASMathlibFinitaryClosure
+module
+
+public import InfiniteAtomizedSemilattices.IASBirkhoffFrinkAtoms
+public import InfiniteAtomizedSemilattices.IASMathlibCompletelyIrreducible
+public import InfiniteAtomizedSemilattices.IASMathlibFinitaryClosure
 
 /-!
 # IASLean §4 — Rem 4.32: Thm 4.31 from the theorem of Birkhoff and Frink
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -161,7 +165,7 @@ set is, by `exists_sInfIrred_decomposition` in the lattice of closed sets; `C` i
 intersection of the empty family. -/
 theorem rem_4_32_birkhoffFrink (P : Presentation C M) (hfin : P.T.IsFinitary) {F : Set C}
     (hF : P.IsClosedC F) : ∃ K : Set (Set C), (∀ G ∈ K, P.IsCMIClosedC G) ∧ F = ⋂₀ K := by
-  haveI : IsCompactlyGenerated P.closureC.Closeds := P.closureC_isCompactlyGenerated hfin
+  have : IsCompactlyGenerated P.closureC.Closeds := P.closureC_isCompactlyGenerated hfin
   obtain ⟨S, hS, hirr⟩ := exists_sInfIrred_decomposition (⟨F, hF⟩ : P.closureC.Closeds)
   refine ⟨Subtype.val '' S, ?_, ?_⟩
   · rintro _ ⟨G, hG, rfl⟩

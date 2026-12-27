@@ -20,8 +20,10 @@ Design choices:
 * In Ex 4.36 the descending chain is given by its atomization `A = {φ_i :< {c₀, …, c_i}}`
   (`A36`), with the finite terms: the claims are carrier-free, on `(TermSet.fin ℕ, A36)`.
 -/
-import InfiniteAtomizedSemilattices.IASClassification
-import InfiniteAtomizedSemilattices.IASFreestCompletion
+module
+
+public import InfiniteAtomizedSemilattices.IASClassification
+public import InfiniteAtomizedSemilattices.IASFreestCompletion
 
 /-!
 # IASLean §4 — Example 4.24 and Example 4.36
@@ -35,6 +37,8 @@ import InfiniteAtomizedSemilattices.IASFreestCompletion
 * **Ex 4.36**: `ex_4_36_Omega_eq`, `ex_4_36_zero_redundant`, `ex_4_36_nonWeaklyRedundant`,
   `ex_4_36_coinfinite`, `ex_4_36_pin`.
 -/
+
+@[expose] public section
 
 namespace IASExamples
 
@@ -111,7 +115,7 @@ theorem single_wrDiscrM_fin (c : ℕ) :
     (Set.Finite.infinite_compl (hXfin.union (Set.finite_singleton c))).nonempty
   rw [Set.mem_compl_iff, Set.mem_union, Set.mem_singleton_iff, not_or] at hd
   -- hd : d ∉ X ∧ d ≠ c
-  refine ⟨Atom.ofUc ({c, d} : Set ℕ) ⟨c, Set.mem_insert c _⟩, ?_, ?_, ?_⟩
+  refine ⟨Atom.ofUc ({c, d} : Set ℕ) (Set.nonempty_of_mem (Set.mem_insert c _)), ?_, ?_, ?_⟩
   · rw [ex_4_24_Omega_B_univ]; exact Set.mem_univ _
   · -- ⟨{c,d}⟩ ≠ single c  (d ∈ {c,d}, d ≠ c)
     intro hEq

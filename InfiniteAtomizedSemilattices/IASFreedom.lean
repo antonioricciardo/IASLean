@@ -24,8 +24,10 @@ element of `M` a term representing it (`Exists.choose`): the paper's "map `f : M
 the element of `M` represented by a term `t ∈ T` to the element of `N` represented by the
 same term".
 -/
-import InfiniteAtomizedSemilattices.IASAxiomLemmas
-import InfiniteAtomizedSemilattices.IASInterpHom
+module
+
+public import InfiniteAtomizedSemilattices.IASAxiomLemmas
+public import InfiniteAtomizedSemilattices.IASInterpHom
 
 /-!
 # IASLean §3 — relative freedom, discriminants, theories (Defs 3.5 – 3.8, Props 3.6, 3.9)
@@ -51,6 +53,8 @@ import InfiniteAtomizedSemilattices.IASInterpHom
 * `prop_3_9_1`, `prop_3_9_2` — **Prop 3.9**: the theories of `M + N`, the semilattice
   atomized by `A ∪ B` (prose before Prop 3.9).
 -/
+
+@[expose] public section
 
 universe u v w x
 

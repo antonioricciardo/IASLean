@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "atomizes_iff_exists_spelledAxioms",
+    "thm_3_13",
+    "Presentation.thm_3_19",
+    "Presentation.thm_4_3",
+    "Presentation.thm_4_6",
+    "Presentation.cor_4_10",
+    "Presentation.thm_4_22",
+    "Presentation.thm_4_22_Omega_atomizes",
+    "Presentation.IsFreestCompletion.freerOrAsFree",
+    "Presentation.thm_4_31",
+    "Presentation.prop_4_33",
+    "Presentation.prop_4_33_atomizes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

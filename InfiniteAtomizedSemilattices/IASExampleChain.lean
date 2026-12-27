@@ -22,8 +22,10 @@ the remarks on its homomorphisms and congruences; its atoms are in IASExampleInf
 
 The only classical decision (`nuN`) is scoped to its declaration.
 -/
-import Mathlib.Data.ENat.Lattice
-import InfiniteAtomizedSemilattices.IASAlignment
+module
+
+public import Mathlib.Data.ENat.Lattice
+public import InfiniteAtomizedSemilattices.IASAlignment
 
 /-!
 # IASLean — the ascending chain `c₀ < c₁ < ⋯ < c_∞` in §2 and §3
@@ -36,6 +38,8 @@ import InfiniteAtomizedSemilattices.IASAlignment
   `cor_3_27_condition_fails`, `rel_all_of_aligned`,
   `ker_hR_rel_all`, `crossing_subsingleton`, `thetaR_lt_ker`.
 -/
+
+@[expose] public section
 
 namespace IASExamples
 
@@ -111,14 +115,14 @@ theorem γ_sm_le_q (n : ℕ) : γ (sm n) ≤ γ q := by
 /-- `c_n ≤ c_m` for `n ≤ m`. -/
 theorem γ_sm_le_sm {n m : ℕ} (h : n ≤ m) : γ (sm n) ≤ γ (sm m) := by
   rw [γ_sm, γ_sm]
-  exact ENat.coe_le_coe.mpr h
+  exact ENat.natCast_le_natCast.mpr h
 
 /-! ## The two-element semilattice `{⊥ < ⊤}` over `C` -/
 
 /-- The values of the constants in `{⊥ < ⊤}`: `c_i ↦ ⊥`, `c_∞ ↦ ⊤`. -/
 def γN (c : Const) : Bool := if q = c then true else false
 
-@[simp] theorem γN_q : γN q = true := if_pos rfl
+@[simp] theorem γN_q : γN q = true := ite_eq_left rfl
 @[simp] theorem γN_sm (n : ℕ) : γN (sm n) = false := by
   simp [γN, q, sm]
 
@@ -144,18 +148,18 @@ theorem nuN_isLUB (t : Free (TermSet.all Const)) :
     exact nuN_const c
   rw [himg]
   by_cases hq : q ∈ t.constants
-  · have hnt : nuN t = true := by unfold nuN; exact if_pos hq
+  · have hnt : nuN t = true := by unfold nuN; exact ite_eq_left hq
     rw [hnt]
     constructor
     · intro x _; cases x <;> decide            -- x ≤ true
     · intro ub hub; exact hub ⟨q, hq, γN_q⟩     -- true = γ_N q ≤ ub
-  · have hnt : nuN t = false := by unfold nuN; exact if_neg hq
+  · have hnt : nuN t = false := by unfold nuN; exact ite_eq_right hq
     rw [hnt]
     constructor
     · intro x hx
       obtain ⟨c, hc, rfl⟩ := hx
       have hcq : q ≠ c := fun h => hq (by rw [h]; exact hc)
-      have hgc : γN c = false := if_neg hcq
+      have hgc : γN c = false := ite_eq_right hcq
       exact le_of_eq hgc                        -- γ_N c = false ≤ false
     · intro ub _; cases ub <;> decide           -- false ≤ ub
 
@@ -198,12 +202,12 @@ theorem nuN_t0 : nuN t₀ = false := by
     rintro ⟨n, hn⟩
     simp [sm, q] at hn
   unfold nuN
-  exact if_neg hq
+  exact ite_eq_right hq
 
 /-- The duple `(c_∞, t)` is positive in `M`. -/
 theorem qt0_posTh_M :
     ((↑(Free.const (TermSet.all Const) q), ↑t₀) : Duple Const) ∈ PM.posTh := by
-  rw [PM.pair_mem_posTh]
+  refine (PM.pair_mem_posTh (Free.const (TermSet.all Const) q) t₀).mpr ?_
   show nuM (Free.const (TermSet.all Const) q) ≤ nuM t₀
   rw [nuM_t0]
   exact le_top
@@ -211,7 +215,7 @@ theorem qt0_posTh_M :
 /-- The duple `(c_∞, t)` is negative in `{⊥ < ⊤}`. -/
 theorem qt0_not_posTh_N :
     ((↑(Free.const (TermSet.all Const) q), ↑t₀) : Duple Const) ∉ PN.posTh := by
-  rw [PN.pair_mem_posTh]
+  refine mt (PN.pair_mem_posTh (Free.const (TermSet.all Const) q) t₀).mp ?_
   show ¬ nuN (Free.const (TermSet.all Const) q) ≤ nuN t₀
   rw [nuN_const, γN_q, nuN_t0]
   decide
@@ -351,7 +355,7 @@ theorem thetaR_rel_zero (n : ℕ) : (PM.crossingCongruence R).rel 0 (n : ℕ∞)
       (nuM ⟨{sm n}, ⟨sm n, rfl⟩⟩ ⊔ nuM ⟨{sm 0}, ⟨sm 0, rfl⟩⟩) :=
     PM.principal_le_crossingCongruence (mem_R n) ⟨sm n, rfl⟩ ⟨sm 0, rfl⟩ _ _
       (SupCongruence.principal_rel _ _)
-  rw [nuM_mk_sm 0 _, nuM_mk_sm n _, Nat.cast_zero, sup_eq_left.mpr zero_le] at h
+  rw [nuM_mk_sm 0 ⟨sm 0, rfl⟩, nuM_mk_sm n ⟨sm n, rfl⟩, Nat.cast_zero, sup_eq_left.mpr zero_le] at h
   exact h
 
 /-- Any two of the `c_i` are identified by `θ_R`. -/
@@ -464,7 +468,7 @@ theorem exists_crossingCongruence_le_upTo {R₀ : Set (Duple Const)} (hR₀ : R�
   rw [SupCongruence.principal_le_iff]
   show (upTo k).rel (nuM ⟨{sm 0}, h2⟩) (nuM ⟨{sm n}, h1⟩ ⊔ nuM ⟨{sm 0}, h2⟩)
   rw [nuM_mk_sm 0 h2, nuM_mk_sm n h1, Nat.cast_zero, sup_eq_left.mpr zero_le]
-  exact Or.inr ⟨zero_le, ENat.coe_le_coe.mpr hn⟩
+  exact Or.inr ⟨zero_le, ENat.natCast_le_natCast.mpr hn⟩
 
 /-- **After Cor 3.27**: "the condition of Corollary 3.27 fails for `m = c₀` and `t`, since a
 finite `R₀ ⊆ R` identifies `c₀` with only finitely many `c_i`": no finite `R₀ ⊆ R`
@@ -482,9 +486,9 @@ theorem cor_3_27_condition_fails :
   rw [e] at h
   have h' : ((k + 1 : ℕ) : ℕ∞) = 0 ∨ (((k + 1 : ℕ) : ℕ∞) ≤ (k : ℕ∞) ∧ (0 : ℕ∞) ≤ (k : ℕ∞)) := h
   rcases h' with h0 | ⟨hle, -⟩
-  · have h00 : k + 1 = 0 := ENat.coe_inj.mp (h0.trans Nat.cast_zero.symm)
+  · have h00 : k + 1 = 0 := ENat.natCast_inj.mp (h0.trans Nat.cast_zero.symm)
     omega
-  · have hle' : k + 1 ≤ k := ENat.coe_le_coe.mp hle
+  · have hle' : k + 1 ≤ k := ENat.natCast_le_natCast.mp hle
     omega
 
 /-- **After Cor 3.27**: "its first class has no greatest element". -/

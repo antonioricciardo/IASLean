@@ -23,7 +23,9 @@ Design choices:
 No numbered result is stated here; Props 2.17, 2.21, 3.9 and Thm 3.19 are short consequences
 of these lemmas in their own files.
 -/
-import InfiniteAtomizedSemilattices.IASDuples
+module
+
+public import InfiniteAtomizedSemilattices.IASDuples
 
 /-!
 # IASLean — the theories of a set of atoms (carrier-free)
@@ -45,6 +47,8 @@ For a set of atoms `A : Set (Atom C)`:
   `zero_mem_Omega` (prose after Prop 2.20), `Omega_idem`, `Omega_eq_of_posTh_eq`.
 * `Spawns T A` — (AS6) for the semilattice of `A`, the condition of Prop 2.21.
 -/
+
+@[expose] public section
 
 universe u
 

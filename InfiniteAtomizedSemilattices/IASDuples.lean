@@ -17,7 +17,9 @@ Design choices:
   positive in a semilattice is a separate statement (IASTheories).
 -/
 
-import InfiniteAtomizedSemilattices.IASAtoms
+module
+
+public import InfiniteAtomizedSemilattices.IASAtoms
 
 /-!
 # IASLean §2 — duples and discrimination
@@ -35,6 +37,8 @@ import InfiniteAtomizedSemilattices.IASAtoms
 
 `M ⊨ r⁺` and `M ⊨ r⁻` are membership in the theories of IASTheories.
 -/
+
+@[expose] public section
 
 universe u
 

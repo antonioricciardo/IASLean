@@ -45,7 +45,9 @@ Design choices:
 Choice: `factorNu` and `chi` decide a proposition classically (`open Classical in`, scoped to
 the declaration), the paper's "1 if `φ < x`, 0 otherwise". Nothing is chosen.
 -/
-import InfiniteAtomizedSemilattices.IASSpawned
+module
+
+public import InfiniteAtomizedSemilattices.IASSpawned
 
 /-!
 # IASLean §2 — Theorem 2.22: subdirect representation
@@ -64,6 +66,8 @@ import InfiniteAtomizedSemilattices.IASSpawned
   Thm 2.22 (2).
 * `thm_2_22_roundtrip` — `U_{χ_φ} = Uᶜ(φ)` (prose after Thm 2.22).
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -139,14 +143,14 @@ noncomputable def factorNu (t : Free T) : Bool :=
 theorem factorNu_eq_true_iff (t : Free T) :
     factorNu T φ t = true ↔ φ.loSet t.constants := by
   by_cases hl : φ.loSet t.constants
-  · have h1 : factorNu T φ t = true := by unfold factorNu; exact if_pos hl
+  · have h1 : factorNu T φ t = true := by unfold factorNu; exact ite_eq_left hl
     exact ⟨fun _ => hl, fun _ => h1⟩
-  · have h1 : factorNu T φ t = false := by unfold factorNu; exact if_neg hl
+  · have h1 : factorNu T φ t = false := by unfold factorNu; exact ite_eq_right hl
     exact ⟨fun h => absurd (h1.symm.trans h) Bool.false_ne_true, fun h => absurd h hl⟩
 
 theorem factorNu_eq_false_of_not (t : Free T) (hl : ¬ φ.loSet t.constants) :
     factorNu T φ t = false := by
-  unfold factorNu; exact if_neg hl
+  unfold factorNu; exact ite_eq_right hl
 
 theorem factorNu_const_eq_true_iff (c : C) :
     factorNu T φ (Free.const T c) = true ↔ c ∈ φ.Uc := by
@@ -205,7 +209,7 @@ noncomputable def factor (hne : ∃ c : C, c ∉ φ.Uc) : Presentation C Bool wh
 `φ < t → φ < s`, the order induced by `{φ, ⊖_C}`. -/
 theorem atomizes_factor [Nonempty C] (hne : ∃ c : C, c ∉ φ.Uc) :
     Atomizes (factor T φ hne) (insert (Atom.zero C) {φ}) where
-  as3 t s := by
+  as3 := fun (t s : Free T) => by
     show factorNu T φ t ≤ factorNu T φ s ↔
       atOrder (insert (Atom.zero C) {φ}) t.constants s.constants
     rw [bool_le_iff_imp, factorNu_eq_true_iff, factorNu_eq_true_iff]
@@ -238,10 +242,10 @@ noncomputable def chi (P : Presentation C M) (φ : Atom C) (x : M) : Bool :=
 variable {φ}
 
 theorem chi_pos {P : Presentation C M} {x : M} (hx : P.lo φ x) : chi P φ x = true := by
-  unfold chi; exact if_pos hx
+  unfold chi; exact ite_eq_left hx
 
 theorem chi_neg {P : Presentation C M} {x : M} (hx : ¬ P.lo φ x) : chi P φ x = false := by
-  unfold chi; exact if_neg hx
+  unfold chi; exact ite_eq_right hx
 
 theorem chi_eq_true_iff (P : Presentation C M) (φ : Atom C) (x : M) :
     chi P φ x = true ↔ P.lo φ x := by

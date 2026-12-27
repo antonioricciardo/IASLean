@@ -1,0 +1,73 @@
+module
+
+IMPORTS
+public meta import Lean
+
+/-! Dependency closure of a set of theorem statements inside the library, computed the way
+`lake comparator` walks it: a target theorem contributes the constants of its statement; every
+other constant reached contributes the constants of its type and of its value (for a
+definition its body, for a theorem its proof), and an inductive type its constructors.
+Output: one line per library constant reached,
+  <name> \t <kind> \t <module> \t <first line> \t <last line> \t <target|dep>
+where the lines are those of the command that declares it (of the nearest named parent for
+automatically generated constants). -/
+
+open Lean Meta in
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let targets : Array Name := #[TARGETS]
+  let lib := `InfiniteAtomizedSemilattices
+  let isLib (n : Name) : Bool :=
+    match env.getModuleIdxFor? n with
+    | some idx => (env.header.moduleNames[idx.toNat]!).getRoot == lib
+    | none => false
+  let mut seen : Std.HashSet Name := {}
+  let mut work : Array Name := #[]
+  for t in targets do
+    let some ci := env.find? t | throwError "no such declaration: {t}"
+    seen := seen.insert t
+    for c in ci.type.getUsedConstants do
+      if isLib c && !seen.contains c then work := work.push c
+  let mut reached : Array Name := #[]
+  while !work.isEmpty do
+    let n := work.back!
+    work := work.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    reached := reached.push n
+    let some ci := env.find? n | throwError "constant not found: {n}"
+    let mut used := ci.type.getUsedConstants
+    if let some v := ci.value? (allowOpaque := true) then used := used ++ v.getUsedConstants
+    match ci with
+    | .inductInfo i => used := used ++ i.ctors.toArray ++ i.all.toArray
+    | .ctorInfo c => used := used.push c.induct
+    | .recInfo r =>
+      for rule in r.rules do
+        used := used.push rule.ctor
+        used := used ++ rule.rhs.getUsedConstants
+    | _ => pure ()
+    for c in used do
+      if isLib c && !seen.contains c then work := work.push c
+  let kind (ci : ConstantInfo) : String :=
+    match ci with
+    | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .inductInfo _ => "inductive"
+    | .ctorInfo _ => "ctor" | .recInfo _ => "rec" | .opaqueInfo _ => "opaque"
+    | .axiomInfo _ => "axiom" | .quotInfo _ => "quot"
+  let emit (n : Name) (tag : String) : MetaM Unit := do
+    let some ci := env.find? n | return
+    let modName := match env.getModuleIdxFor? n with
+      | some idx => toString env.header.moduleNames[idx.toNat]!
+      | none => "?"
+    -- ranges of the declaring command; walk up the name for generated constants
+    let mut cur := n
+    let mut rng : Option DeclarationRanges := none
+    for _ in [0:6] do
+      rng ← findDeclarationRanges? cur
+      if rng.isSome then break
+      cur := cur.getPrefix
+    let (a, b) := match rng with
+      | some r => (r.range.pos.line, r.range.endPos.line)
+      | none => (0, 0)
+    IO.println s!"{n}\t{kind ci}\t{modName}\t{a}\t{b}\t{tag}"
+  for t in targets do emit t "target"
+  for n in reached do emit n "dep"

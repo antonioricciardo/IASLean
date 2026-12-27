@@ -28,8 +28,10 @@ Design choices:
 
 The file uses Thm 3.19 and Lem 3.18 (IASCrossingSets).
 -/
-import InfiniteAtomizedSemilattices.IASRedundancy
-import InfiniteAtomizedSemilattices.IASCrossingSets
+module
+
+public import InfiniteAtomizedSemilattices.IASRedundancy
+public import InfiniteAtomizedSemilattices.IASCrossingSets
 
 /-!
 # IASLean §4 — removing atoms from an atomization (Prop 4.1, Thm 4.6 – Prop 4.11,
@@ -51,6 +53,8 @@ Prop 4.18)
   engines `nremM_subset_of_atomizes`, `nremM_eq_sInter_atomizations`.
 * `prop_4_11_1` — **Prop 4.11 (1)**; `prop_4_18_1`, `prop_4_18_2` — **Prop 4.18**.
 -/
+
+@[expose] public section
 
 universe u v
 

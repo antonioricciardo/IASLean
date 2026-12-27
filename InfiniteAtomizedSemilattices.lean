@@ -8,49 +8,51 @@ Authors: Antonio Ricciardo
 -- whole library; scripts/build_all.py reads the module order from this list.
 -- The header is made of line comments because Lean accepts no command before `import`.
 
+module
+
 -- §2 Preliminaries
-import InfiniteAtomizedSemilattices.IASBasic
-import InfiniteAtomizedSemilattices.IASAtoms
-import InfiniteAtomizedSemilattices.IASDuples
-import InfiniteAtomizedSemilattices.IASTheories
-import InfiniteAtomizedSemilattices.IASPresentation
-import InfiniteAtomizedSemilattices.IASAxiomLemmas
-import InfiniteAtomizedSemilattices.IASCompatibleAtoms
-import InfiniteAtomizedSemilattices.IASTermsMonotone
-import InfiniteAtomizedSemilattices.IASInterpHom
+public import InfiniteAtomizedSemilattices.IASBasic
+public import InfiniteAtomizedSemilattices.IASAtoms
+public import InfiniteAtomizedSemilattices.IASDuples
+public import InfiniteAtomizedSemilattices.IASTheories
+public import InfiniteAtomizedSemilattices.IASPresentation
+public import InfiniteAtomizedSemilattices.IASAxiomLemmas
+public import InfiniteAtomizedSemilattices.IASCompatibleAtoms
+public import InfiniteAtomizedSemilattices.IASTermsMonotone
+public import InfiniteAtomizedSemilattices.IASInterpHom
 -- §3 Freedom and full crossing
-import InfiniteAtomizedSemilattices.IASAtomJoin
-import InfiniteAtomizedSemilattices.IASFreedom
+public import InfiniteAtomizedSemilattices.IASAtomJoin
+public import InfiniteAtomizedSemilattices.IASFreedom
 -- Prop 2.21 and Thm 2.22 (§2) come after IASFreedom: their uniqueness clauses use Prop 3.6
-import InfiniteAtomizedSemilattices.IASSpawned
-import InfiniteAtomizedSemilattices.IASSubdirect
-import InfiniteAtomizedSemilattices.IASFullCrossing
-import InfiniteAtomizedSemilattices.IASCrossingSets
+public import InfiniteAtomizedSemilattices.IASSpawned
+public import InfiniteAtomizedSemilattices.IASSubdirect
+public import InfiniteAtomizedSemilattices.IASFullCrossing
+public import InfiniteAtomizedSemilattices.IASCrossingSets
 -- congruences of join-semilattices, then the crossing congruences
-import InfiniteAtomizedSemilattices.IASSupCongruence
-import InfiniteAtomizedSemilattices.IASCongruences
-import InfiniteAtomizedSemilattices.IASAlignment
+public import InfiniteAtomizedSemilattices.IASSupCongruence
+public import InfiniteAtomizedSemilattices.IASCongruences
+public import InfiniteAtomizedSemilattices.IASAlignment
 -- the ascending chain `c₀ < c₁ < ⋯ < c_∞` of the remarks of §2 and §3
-import InfiniteAtomizedSemilattices.IASExampleChain
+public import InfiniteAtomizedSemilattices.IASExampleChain
 -- §4 Atom redundancy in infinite semilattices
-import InfiniteAtomizedSemilattices.IASPinningTerms
-import InfiniteAtomizedSemilattices.IASRedundancy
-import InfiniteAtomizedSemilattices.IASRemovability
-import InfiniteAtomizedSemilattices.IASPinned
-import InfiniteAtomizedSemilattices.IASChainCondition
-import InfiniteAtomizedSemilattices.IASBirkhoffFrink
-import InfiniteAtomizedSemilattices.IASAtomCardinality
-import InfiniteAtomizedSemilattices.IASCompletions
-import InfiniteAtomizedSemilattices.IASLimitAtoms
-import InfiniteAtomizedSemilattices.IASClassification
-import InfiniteAtomizedSemilattices.IASFreestCompletion
+public import InfiniteAtomizedSemilattices.IASPinningTerms
+public import InfiniteAtomizedSemilattices.IASRedundancy
+public import InfiniteAtomizedSemilattices.IASRemovability
+public import InfiniteAtomizedSemilattices.IASPinned
+public import InfiniteAtomizedSemilattices.IASChainCondition
+public import InfiniteAtomizedSemilattices.IASBirkhoffFrink
+public import InfiniteAtomizedSemilattices.IASAtomCardinality
+public import InfiniteAtomizedSemilattices.IASCompletions
+public import InfiniteAtomizedSemilattices.IASLimitAtoms
+public import InfiniteAtomizedSemilattices.IASClassification
+public import InfiniteAtomizedSemilattices.IASFreestCompletion
 -- the examples of §4: Ex 4.13, Ex 4.24 and Ex 4.36, Ex 4.4
-import InfiniteAtomizedSemilattices.IASExampleEveryRedundant
-import InfiniteAtomizedSemilattices.IASExamplesCompletionChain
-import InfiniteAtomizedSemilattices.IASExampleInfiniteChain
+public import InfiniteAtomizedSemilattices.IASExampleEveryRedundant
+public import InfiniteAtomizedSemilattices.IASExamplesCompletionChain
+public import InfiniteAtomizedSemilattices.IASExampleInfiniteChain
 -- Rem 4.32 (no numbered result depends on it):
 -- general lattice theory on Mathlib only, then the remark
-import InfiniteAtomizedSemilattices.IASMathlibCompletelyIrreducible
-import InfiniteAtomizedSemilattices.IASMathlibFinitaryClosure
-import InfiniteAtomizedSemilattices.IASBirkhoffFrinkAtoms
-import InfiniteAtomizedSemilattices.IASBirkhoffFrinkLattice
+public import InfiniteAtomizedSemilattices.IASMathlibCompletelyIrreducible
+public import InfiniteAtomizedSemilattices.IASMathlibFinitaryClosure
+public import InfiniteAtomizedSemilattices.IASBirkhoffFrinkAtoms
+public import InfiniteAtomizedSemilattices.IASBirkhoffFrinkLattice

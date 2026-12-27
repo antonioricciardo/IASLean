@@ -25,9 +25,11 @@ Design choices:
   `fullCross_spawns`. Cor 3.14 bounds the cardinality of `fullCross A r` itself. Cardinal
   arithmetic is used in this file only, for Cor 3.14.
 -/
-import InfiniteAtomizedSemilattices.IASFreedom
-import InfiniteAtomizedSemilattices.IASAtomJoin
-import Mathlib.SetTheory.Cardinal.Arithmetic
+module
+
+public import InfiniteAtomizedSemilattices.IASFreedom
+public import InfiniteAtomizedSemilattices.IASAtomJoin
+public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!
 # IASLean §3 — full crossing (Defs 3.10, 3.12, 3.16, Prop 3.11, Thm 3.13, Cors 3.14, 3.15)
@@ -42,6 +44,8 @@ import Mathlib.SetTheory.Cardinal.Arithmetic
 * `cor_3_14` — **Cor 3.14**: `|fullCross A r| ≤ |A|` for an infinite `A`.
 * `crossList` — **Def 3.16**; `crossList_isFreest`; `cor_3_15` — **Cor 3.15**.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -147,7 +151,7 @@ theorem prop_3_11 {T : TermSet C} {A : Set (Atom C)} {r s : Duple C}
   · -- second conclusion: atOrder A r.2 s.2
     -- pick a discriminator φ of s (nonempty since s ∈ negTh)
     have hSne : (dis A s).Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro hE
       exact hneg.2 (dis_eq_empty_iff.mp hE)
     obtain ⟨φ, hφdisS⟩ := hSne

@@ -42,7 +42,7 @@ def modules_in_root_order():
     """Module names in the order of the imports of the root module."""
     names = []
     for line in ROOT_MODULE.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\s*import\s+" + LIB_NAME + r"\.(\w+)\s*$", line)
+        m = re.match(r"\s*(?:public\s+)?import\s+" + LIB_NAME + r"\.(\w+)\s*$", line)
         if m:
             names.append(m.group(1))
     return names

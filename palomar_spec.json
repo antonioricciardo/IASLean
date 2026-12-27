@@ -1,0 +1,18 @@
+{
+  "title": "Infinite atomized semilattices: principal results",
+  "intro": "Statements of the principal results of F. Martin-Maroto, A. Ricciardo, D. Méndez and G. G. de Polavieja, *Infinite Atomized Semilattices* (arXiv:2311.01389), with every definition they depend on.\n\n* Definition 2.10 (`atomizes_iff_exists_spelledAxioms`): the definition of atomization used here, a reduced form, is equivalent to the six axioms as the paper writes them.\n* Theorem 3.13: the full crossing of a duple `r` in `M` is the freest model of `Th₀⁺(M) ∪ r⁺`.\n* Theorem 3.19: every semilattice over a set of constants is atomizable.\n* Theorem 4.3 and Theorem 4.6: when an atom can be both removed from and added to an atomization.\n* Corollary 4.10: the non-weakly-redundant atoms are the atoms common to all the atomizations of `M`.\n* Theorem 4.22: the complete semilattice spawned by `Ω(S)`, the atoms compatible with `S`, is the freest completion of `S`, and `Ω(S)` atomizes it.  In the definition of freest completion the completions compared have their carrier in the universe of `C`; `IsFreestCompletion.freerOrAsFree` extends the comparison to every universe.\n* Theorem 4.31 and Proposition 4.33: in a finitely generated semilattice `S` every redundant atom is a union of non-redundant atoms, every atom of a completion of `S` is a join of non-redundant atoms of `S`, and `S` is atomized by its non-redundant atoms.\n\nThe docstring of each declaration quotes the item of the paper it formalizes.",
+  "theorems": [
+    "atomizes_iff_exists_spelledAxioms",
+    "thm_3_13",
+    "Presentation.thm_3_19",
+    "Presentation.thm_4_3",
+    "Presentation.thm_4_6",
+    "Presentation.cor_4_10",
+    "Presentation.thm_4_22",
+    "Presentation.thm_4_22_Omega_atomizes",
+    "Presentation.IsFreestCompletion.freerOrAsFree",
+    "Presentation.thm_4_31",
+    "Presentation.prop_4_33",
+    "Presentation.prop_4_33_atomizes"
+  ]
+}

@@ -17,7 +17,9 @@ Formalizes two remarks of §2 on the choice of the set of terms `T` of a semilat
 
 No choice is used in this file.
 -/
-import InfiniteAtomizedSemilattices.IASPresentation
+module
+
+public import InfiniteAtomizedSemilattices.IASPresentation
 
 /-!
 # IASLean §2 — The dependence on the set of terms
@@ -25,6 +27,8 @@ import InfiniteAtomizedSemilattices.IASPresentation
 Two presentations of the same semilattice `M` over `C` with the same constants, one with
 terms `T` and one with terms `T'`.
 -/
+
+@[expose] public section
 
 universe u v
 

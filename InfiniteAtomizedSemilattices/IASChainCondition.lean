@@ -31,9 +31,11 @@ build an infinite ascending chain of such terms" is `exists_maximal_of_acc`, thr
 `wellFounded_gt_of_acc`, which uses Mathlib's `wellFounded_iff_isEmpty_descending_chain`:
 dependent choice, as in the paper's step. Every statement of this file depends on it.
 -/
-import InfiniteAtomizedSemilattices.IASPinned
-import InfiniteAtomizedSemilattices.IASTermsMonotone
-import Mathlib.Order.WellFounded
+module
+
+public import InfiniteAtomizedSemilattices.IASPinned
+public import InfiniteAtomizedSemilattices.IASTermsMonotone
+public import Mathlib.Order.WellFounded
 
 /-!
 # IASLean §4 — no infinite ascending chain of terms (Cor 4.28, first statement, and the
@@ -49,6 +51,8 @@ paragraph after it)
   `readings_agree_of_acc` — "both readings of `M` have the same compatible atoms and the
   same atomizations".
 -/
+
+@[expose] public section
 
 universe u v
 

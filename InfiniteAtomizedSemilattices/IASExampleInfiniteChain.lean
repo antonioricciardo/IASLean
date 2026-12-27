@@ -22,8 +22,10 @@ Design choices:
   IASExampleChain.
 * `upset_classify` uses `Nat.find` for "the least `i` with `c_i ∈ Uᶜ(φ)`".
 -/
-import InfiniteAtomizedSemilattices.IASExampleChain
-import InfiniteAtomizedSemilattices.IASPinned
+module
+
+public import InfiniteAtomizedSemilattices.IASExampleChain
+public import InfiniteAtomizedSemilattices.IASPinned
 
 /-!
 # IASLean — Example 4.4: the ascending chain `c₀ < c₁ < ⋯ < c_∞`
@@ -37,6 +39,8 @@ import InfiniteAtomizedSemilattices.IASPinned
   `phiC_succ_unique_discriminator`, `phiC_succ_mem_NWRM`, `phiC_zero`,
   `phiC_zero_mem_NWRM`, `A4_eq_NWRM`, `A4_least`, `NR_PF_not_subset_A4`.
 -/
+
+@[expose] public section
 
 namespace IASExamples
 
@@ -106,7 +110,7 @@ theorem q_mem_Kc (i : ℕ) : q ∈ Kc i := by
 theorem sm_mem_Kc_iff (i j : ℕ) : sm j ∈ Kc i ↔ i ≤ j := by
   show (i : ℕ∞) ≤ γ (sm j) ↔ i ≤ j
   rw [γ_sm]
-  exact ENat.coe_le_coe
+  exact ENat.natCast_le_natCast
 
 theorem sm_mem_Kc_self (i : ℕ) : sm i ∈ Kc i := (sm_mem_Kc_iff i i).mpr le_rfl
 
@@ -122,10 +126,10 @@ def A4 : Set (Atom Const) := Set.range phiC
 theorem coe_succ_le_iff (i : ℕ) (x : ℕ∞) :
     ((i + 1 : ℕ) : ℕ∞) ≤ x ↔ ¬ x ≤ (i : ℕ∞) := by
   induction x using WithTop.recTopCoe with
-  | top => exact ⟨fun _ => not_le.mpr (ENat.coe_lt_top i), fun _ => le_top⟩
+  | top => exact ⟨fun _ => not_le.mpr (ENat.natCast_lt_top i), fun _ => le_top⟩
   | coe m =>
       show ((i + 1 : ℕ) : ℕ∞) ≤ (m : ℕ∞) ↔ ¬ (m : ℕ∞) ≤ (i : ℕ∞)
-      rw [ENat.coe_le_coe, ENat.coe_le_coe]
+      rw [ENat.natCast_le_natCast, ENat.natCast_le_natCast]
       omega
 
 /-- `φ₀ = ⊖_C`. -/
@@ -143,7 +147,7 @@ generated reading. -/
 theorem phiC_succ_eq_pinAtom_PF (i : ℕ) :
     phiC (i + 1) = PF.pinAtom (i : ℕ∞) ⟨q, by
       rw [PF_constM, γ_q]
-      exact not_le.mpr (ENat.coe_lt_top i)⟩ := by
+      exact not_le.mpr (ENat.natCast_lt_top i)⟩ := by
   apply Atom.ext
   rw [phiC_Uc, Presentation.pinAtom_Uc]
   ext c
@@ -155,7 +159,7 @@ theorem phiC_succ_eq_pinAtom_PF (i : ℕ) :
 theorem phiC_succ_eq_pinAtom_PM (i : ℕ) :
     phiC (i + 1) = PM.pinAtom (i : ℕ∞) ⟨q, by
       rw [PM_constM, γ_q]
-      exact not_le.mpr (ENat.coe_lt_top i)⟩ := by
+      exact not_le.mpr (ENat.natCast_lt_top i)⟩ := by
   apply Atom.ext
   rw [phiC_Uc, Presentation.pinAtom_Uc]
   ext c
@@ -182,7 +186,7 @@ theorem isLUB_sm_PF : IsLUB (Set.range fun i : ℕ => PF.constM (sm i)) (PF.cons
       rwa [PF_constM] at h
     have hinf : (γ '' Set.range sm).Infinite :=
       Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (n : ℕ∞))
-        (fun n m h => ENat.coe_inj.mp h)
+        (fun n m h => ENat.natCast_inj.mp h)
         (fun n => ⟨sm n, ⟨n, rfl⟩, rfl⟩)
     rw [ENat.sSup_eq_top_of_infinite hinf] at hsub
     exact hsub
@@ -214,7 +218,7 @@ theorem upset_classify (K : Set Const) (hne : K.Nonempty)
       | inl j =>
           show (i : ℕ∞) ≤ γ (sm j)
           rw [γ_sm]
-          exact ENat.coe_le_coe.mpr (hmin j hc)
+          exact ENat.natCast_le_natCast.mpr (hmin j hc)
       | inr u =>
           show (i : ℕ∞) ≤ γ (Sum.inr u)
           exact le_top
@@ -223,7 +227,7 @@ theorem upset_classify (K : Set Const) (hne : K.Nonempty)
       | inl j =>
           have hc' : (i : ℕ∞) ≤ γ (sm j) := hc
           rw [γ_sm] at hc'
-          exact hup (sm i) (sm j) (γ_sm_le_sm (ENat.coe_le_coe.mp hc')) hi
+          exact hup (sm i) (sm j) (γ_sm_le_sm (ENat.natCast_le_natCast.mp hc')) hi
       | inr u =>
           exact hup (sm i) (Sum.inr u) (γ_sm_le_q i) hi
   · left
@@ -285,7 +289,7 @@ theorem phiInf_mem_Omega_PF : phiInf ∈ PF.Omega := by
   obtain ⟨d, hd, hdγ⟩ := hmem
   refine ⟨d, hd, ?_⟩
   cases d with
-  | inl j => exact absurd hdγ (ENat.coe_ne_top j)
+  | inl j => exact absurd hdγ (ENat.natCast_ne_top j)
   | inr u => exact rfl
 
 /-- Every `φ_i` is compatible with the finitely generated reading. -/
@@ -376,7 +380,7 @@ theorem A4_atomizes_PF : Atomizes PF A4 := by
       have hdle : γ d ≤ sSup (γ '' s.constants) := le_sSup ⟨d, hds, rfl⟩
       have hdle' : γ d ≤ PF.nu s := hdle
       rw [← hn'] at hdle'
-      have := ENat.coe_le_coe.mp (hdK'.trans hdle')
+      have := ENat.natCast_le_natCast.mp (hdK'.trans hdle')
       omega
   · intro c
     refine ⟨phiC 0, ⟨0, rfl⟩, ?_⟩
@@ -538,12 +542,12 @@ the complete reading, where `ν_M(t) = c_∞`. -/
 theorem top_duple_pos_PM : topDuple ∈ PM.posTh := by
   refine ⟨⟨q, rfl⟩, ⟨sm 0, 0, rfl⟩, ?_⟩
   show nuM ⟨{q}, ⟨q, rfl⟩⟩ ≤ nuM ⟨Set.range sm, ⟨sm 0, 0, rfl⟩⟩
-  rw [nuM_mk q _]
+  rw [nuM_mk q ⟨q, rfl⟩]
   show γ q ≤ sSup (γ '' Set.range sm)
   rw [γ_q]
   have hinf : (γ '' Set.range sm).Infinite :=
     Set.infinite_of_injective_forall_mem (f := fun n : ℕ => (n : ℕ∞))
-      (fun n m h => ENat.coe_inj.mp h)
+      (fun n m h => ENat.natCast_inj.mp h)
       (fun n => ⟨sm n, ⟨n, rfl⟩, rfl⟩)
   exact le_of_eq (ENat.sSup_eq_top_of_infinite hinf).symm
 
@@ -568,7 +572,7 @@ theorem mem_Uc_of_compatible_PM {φ : Atom Const} (hφ : Compatible PM.posTh φ)
   have hpos : (({c}, {c'}) : Duple Const) ∈ PM.posTh := by
     refine ⟨⟨c, rfl⟩, ⟨c', rfl⟩, ?_⟩
     show nuM ⟨{c}, ⟨c, rfl⟩⟩ ≤ nuM ⟨{c'}, ⟨c', rfl⟩⟩
-    rw [nuM_mk c _, nuM_mk c' _]
+    rw [nuM_mk c ⟨c, rfl⟩, nuM_mk c' ⟨c', rfl⟩]
     exact hle
   have hfire := hφ _ hpos ((Atom.loSet_iff_exists φ {c}).mpr ⟨c, rfl, hc⟩)
   obtain ⟨d, hd, hdU⟩ := (Atom.loSet_iff_exists φ {c'}).mp hfire

@@ -31,7 +31,9 @@ Design choices:
 Choice: `acc_iff_no_chain` (→) chooses a term for each element of a chain in `M` (`choose`
 on `nu_surjective`).
 -/
-import InfiniteAtomizedSemilattices.IASRemovability
+module
+
+public import InfiniteAtomizedSemilattices.IASRemovability
 
 /-!
 # IASLean §4 — terms pinning an atom (prose after Def 4.2 – Prop 4.11)
@@ -51,6 +53,8 @@ import InfiniteAtomizedSemilattices.IASRemovability
   `rM_eq_wrM_of_isComplete`, `nrM_eq_nwrM_of_isComplete`,
   `nrM_subset_of_atomizes_of_isComplete`, `exists_isLeastAtomization_iff_of_isComplete`.
 -/
+
+@[expose] public section
 
 universe u v
 
@@ -356,7 +360,7 @@ of `A ∖ {φ}` (`remSet_eq_rdcSet_of_pinned`, with `pinned_of_isComplete`). -/
 theorem thm_4_3 {P : Presentation C M} (hT : P.T.IsComplete) {A : Set (Atom C)}
     (h : Atomizes P A) (φ : Atom C) : P.Removable A φ ↔ Reducible φ A := by
   obtain ⟨c0, -⟩ := φ.Uc_nonempty
-  haveI : Nonempty C := ⟨c0⟩
+  have : Nonempty C := ⟨c0⟩
   exact Set.ext_iff.mp (remSet_eq_rdcSet_of_pinned (pinned_of_isComplete hT) h) φ
 
 /-- **Prop 4.5** · `\label{proposition:redundancy_if_complete}`. Let `M` be a complete
@@ -367,7 +371,7 @@ atoms of `A`, each different from `φ` (`rdcSet_eq_rM_of_pinned`). -/
 theorem prop_4_5 {P : Presentation C M} (hT : P.T.IsComplete) {A : Set (Atom C)}
     (h : Atomizes P A) (φ : Atom C) : Reducible φ A ↔ Reducible φ P.Omega := by
   obtain ⟨c0, -⟩ := φ.Uc_nonempty
-  haveI : Nonempty C := ⟨c0⟩
+  have : Nonempty C := ⟨c0⟩
   exact Set.ext_iff.mp (rdcSet_eq_rM_of_pinned (pinned_of_isComplete hT) h) φ
 
 /-- **Prop 4.11 (2)** · `\label{proposition:redundancy_and_weak_redundancy}`. "If `φ` is
